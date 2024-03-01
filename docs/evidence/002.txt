@@ -1,0 +1,18 @@
+002  Reveal nearby land and collect each traveler once
+
+Expected behavior
+Tile 2 stays hidden at camp and a second lookup at 1 earns nothing.
+
+Failure under test
+Reading beyond the shoreline leaks hidden terrain.
+
+Regression source
+tests/SurveyTest.java  main()
+
+Test excerpt
+Board b = new Board("C?.",".##");
+Survey s = new Survey(b);
+assert !s.observe(0) && s.frontier(1) && !s.open(2);
+BoardTest.bad(() -> s.observe(2));
+assert s.observe(1) && !s.observe(1) && s.open(2) && !s.open(4);
+assert s.count() == 2 && !new Survey(b).open(1);

@@ -1,0 +1,13 @@
+002  Reveal nearby land and collect each traveler once
+
+Result    PASS
+Check     SurveyTest
+Runtime   JDK 21 with Java 17 target
+Suite     2 test programs passed with assertions enabled
+
+Verified condition
+Tile 2 stays hidden at camp and a second lookup at 1 earns nothing.
+
+Reproduce from the project root
+./check.sh
+Look for passed SurveyTest.
