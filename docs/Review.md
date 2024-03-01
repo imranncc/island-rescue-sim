@@ -10,3 +10,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 001 | [Validate island rows and keep neighbors inside the grid](decisions/001.md) | [Evidence](evidence/001.txt) | [Verification](verification/001.txt) |
 | 002 | [Reveal nearby land and collect each traveler once](decisions/002.md) | [Evidence](evidence/002.txt) | [Verification](verification/002.txt) |
+| 003 | [Find shortest walks through known land](decisions/003.md) | [Evidence](evidence/003.txt) | [Verification](verification/003.txt) |

@@ -1,0 +1,13 @@
+003  Find shortest walks through known land
+
+Result    PASS
+Check     RoutesTest
+Runtime   JDK 21 with Java 17 target
+Suite     3 test programs passed with assertions enabled
+
+Verified condition
+Reject the unseen destination then route through 3, 4, 5 and 2.
+
+Reproduce from the project root
+./check.sh
+Look for passed RoutesTest.
