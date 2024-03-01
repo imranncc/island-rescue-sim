@@ -1,0 +1,13 @@
+004  Reserve the walk back before exploring a new tile
+
+Result    PASS
+Check     ChoiceTest
+Runtime   JDK 21 with Java 17 target
+Suite     4 test programs passed with assertions enabled
+
+Verified condition
+Choose east at cost two and turn back with only one move.
+
+Reproduce from the project root
+./check.sh
+Look for passed ChoiceTest.
