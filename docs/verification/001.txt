@@ -1,0 +1,13 @@
+001  Validate island rows and keep neighbors inside the grid
+
+Result    PASS
+Check     BoardTest
+Runtime   JDK 21 with Java 17 target
+Suite     1 test program passed with assertions enabled
+
+Verified condition
+Tile 1 borders 3 and 0 on a two by two board. Reject duplicate camps.
+
+Reproduce from the project root
+./check.sh
+Look for passed BoardTest.

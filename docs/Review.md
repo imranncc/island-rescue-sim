@@ -1,0 +1,11 @@
+# Decisions and regression checks
+
+Each row connects a design choice to a concrete test and its observed result. The evidence describes the fixture at the point the behavior was introduced. The verification record gives the local result and the size of the suite at that point.
+
+Run `./check.sh` from the project root to exercise the current suite. Each named test program runs with Java assertions enabled. The numbered methods run from their program’s main method.
+
+## Exploration and return
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 001 | [Validate island rows and keep neighbors inside the grid](decisions/001.md) | [Evidence](evidence/001.txt) | [Verification](verification/001.txt) |

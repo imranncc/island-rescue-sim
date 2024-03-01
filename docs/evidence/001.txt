@@ -1,0 +1,22 @@
+001  Validate island rows and keep neighbors inside the grid
+
+Expected behavior
+Tile 1 borders 3 and 0 on a two by two board. Reject duplicate camps.
+
+Failure under test
+A row wrap lets the explorer cross water.
+
+Regression source
+tests/BoardTest.java  main()
+
+Test excerpt
+String[] rows = {"#C","?."};
+Board b = new Board(rows);
+rows[0] = "..";
+assert b.tile(1) == 'C' && b.neighbors(1).equals(List.of(3,0));
+bad(() -> new Board("C",".."));
+bad(() -> new Board("CC"));
+bad(() -> new Board("."));
+bad(() -> new Board("C~"));
+bad(() -> new Board("C" + ".".repeat(32)));
+assert new Board("C").neighbors(0).isEmpty();
