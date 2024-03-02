@@ -13,3 +13,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 003 | [Find shortest walks through known land](decisions/003.md) | [Evidence](evidence/003.txt) | [Verification](verification/003.txt) |
 | 004 | [Reserve the walk back before exploring a new tile](decisions/004.md) | [Evidence](evidence/004.txt) | [Verification](verification/004.txt) |
 | 005 | [Bring travelers home before counting them safe](decisions/005.md) | [Evidence](evidence/005.txt) | [Verification](verification/005.txt) |
+
+## Classic faults and replay
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 006 | [Replay missed observations and bound retries](decisions/006.md) | [Evidence](evidence/006.txt) | [Verification](verification/006.txt) |

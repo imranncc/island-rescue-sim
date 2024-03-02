@@ -1,0 +1,13 @@
+006  Replay missed observations and bound retries
+
+Result    PASS
+Check     OutagesTest
+Runtime   JDK 21 with Java 17 target
+Suite     6 test programs passed with assertions enabled
+
+Verified condition
+Miss 2 recovers. Misses 3 and 4 return one traveler and end in FAULT.
+
+Reproduce from the project root
+./check.sh
+Look for passed OutagesTest.
