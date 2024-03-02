@@ -1,0 +1,13 @@
+005  Bring travelers home before counting them safe
+
+Result    PASS
+Check     MissionTest
+Runtime   JDK 21 with Java 17 target
+Suite     5 test programs passed with assertions enabled
+
+Verified condition
+Four moves save two and three save one. No early credit.
+
+Reproduce from the project root
+./check.sh
+Look for passed MissionTest.
