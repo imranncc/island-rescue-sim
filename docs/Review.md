@@ -19,3 +19,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 006 | [Replay missed observations and bound retries](decisions/006.md) | [Evidence](evidence/006.txt) | [Verification](verification/006.txt) |
+| 007 | [Run fictional maps from bounded local text files](decisions/007.md) | [Evidence](evidence/007.txt) | [Verification](verification/007.txt) |

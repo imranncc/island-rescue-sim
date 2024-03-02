@@ -1,0 +1,13 @@
+007  Run fictional maps from bounded local text files
+
+Result    PASS
+Check     ShoalTest
+Runtime   JDK 21 with Java 17 target
+Suite     7 test programs passed with assertions enabled
+
+Verified condition
+Cove surveys five tiles in eight moves. Reject signed budgets.
+
+Reproduce from the project root
+./check.sh
+Look for passed ShoalTest.
