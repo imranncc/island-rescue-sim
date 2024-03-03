@@ -1,0 +1,13 @@
+009  Compare full event traces for three return trips
+
+Result    PASS
+Check     ReplayTest
+Runtime   JDK 21 with Java 17 target
+Suite     9 test programs passed with assertions enabled
+
+Verified condition
+Match all three logs including consecutive misses and unload order.
+
+Reproduce from the project root
+./check.sh
+Look for passed ReplayTest.

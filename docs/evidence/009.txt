@@ -1,0 +1,15 @@
+009  Compare full event traces for three return trips
+
+Expected behavior
+Match all three logs including consecutive misses and unload order.
+
+Failure under test
+Correct totals can hide duplicate pickups or a missed retry.
+
+Regression source
+tests/ReplayTest.java  main()
+
+Test excerpt
+replay("returns","4","-");
+replay("short","3","-");
+replay("interrupted","4","3,4");

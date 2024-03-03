@@ -21,3 +21,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 006 | [Replay missed observations and bound retries](decisions/006.md) | [Evidence](evidence/006.txt) | [Verification](verification/006.txt) |
 | 007 | [Run fictional maps from bounded local text files](decisions/007.md) | [Evidence](evidence/007.txt) | [Verification](verification/007.txt) |
 | 008 | [Check reachable islands against an independent flood fill](decisions/008.md) | [Evidence](evidence/008.txt) | [Verification](verification/008.txt) |
+| 009 | [Compare full event traces for three return trips](decisions/009.md) | [Evidence](evidence/009.txt) | [Verification](verification/009.txt) |

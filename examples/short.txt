@@ -1,0 +1,7 @@
+event tile left aboard safe
+LOOK 0 3 0 0
+MOVE 1 2 0 0
+LOOK 1 2 1 0
+MOVE 0 1 1 0
+LIMIT 0 1 0 1
+surveyed 2
