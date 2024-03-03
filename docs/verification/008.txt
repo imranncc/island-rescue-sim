@@ -1,0 +1,13 @@
+008  Check reachable islands against an independent flood fill
+
+Result    PASS
+Check     OracleTest
+Runtime   JDK 21 with Java 17 target
+Suite     8 test programs passed with assertions enabled
+
+Verified condition
+Compare 256 masks at 18 budgets and check legal transitions at low budgets.
+
+Reproduce from the project root
+./check.sh
+Look for passed OracleTest.
