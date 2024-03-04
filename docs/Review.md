@@ -23,3 +23,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 008 | [Check reachable islands against an independent flood fill](decisions/008.md) | [Evidence](evidence/008.txt) | [Verification](verification/008.txt) |
 | 009 | [Compare full event traces for three return trips](decisions/009.md) | [Evidence](evidence/009.txt) | [Verification](verification/009.txt) |
 | 010 | [Verify input rejection and document recovery for reviewers](decisions/010.md) | [Evidence](evidence/010.txt) | [Verification](verification/010.txt) |
+
+## Paid trips and capacity
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 011 | [Price the next observation and the final return together](decisions/011.md) | [Evidence](evidence/011.txt) | [Verification](verification/011.txt) |

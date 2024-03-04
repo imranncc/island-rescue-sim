@@ -1,0 +1,13 @@
+011  Price the next observation and the final return together
+
+Result    PASS
+Check     RulesTest
+Runtime   JDK 21 with Java 17 target
+Suite     11 test programs passed with assertions enabled
+
+Verified condition
+An excursion priced at seven accepts seven and rejects six.
+
+Reproduce from the project root
+./check.sh
+Look for passed RulesTest.
