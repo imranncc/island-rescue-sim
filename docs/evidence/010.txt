@@ -1,0 +1,32 @@
+010  Verify input rejection and document recovery for reviewers
+
+Expected behavior
+Six subprocesses exit 2 with empty stdout and the same diagnostic.
+
+Failure under test
+A malformed map could leak a path or produce a partial report.
+
+Regression source
+tests/InputTest.java  main()
+
+Test excerpt
+Path dir = Files.createTempDirectory("shoal-input");
+Path file = dir.resolve("private-name");
+Path link = dir.resolve("alias");
+try {
+    Files.createSymbolicLink(link,file);
+    for (String input : List.of("","C\n..","CC","C\u0000","C".repeat(1089),"C")) {
+        Files.writeString(file,input);
+        Path target = input.equals("C") ? link : file;
+        var proc = new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
+                "-cp",System.getProperty("java.class.path"),"Shoal",target.toString(),"8").start();
+        assert proc.waitFor() == 2;
+        assert proc.getInputStream().readAllBytes().length == 0;
+        assert new String(proc.getErrorStream().readAllBytes()).strip()
+                .equals("Check local map, budget and optional missed attempts.");
+    }
+} finally {
+    Files.deleteIfExists(link);
+    Files.deleteIfExists(file);
+    Files.deleteIfExists(dir);
+}

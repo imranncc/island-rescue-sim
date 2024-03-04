@@ -1,0 +1,13 @@
+010  Verify input rejection and document recovery for reviewers
+
+Result    PASS
+Check     InputTest
+Runtime   JDK 21 with Java 17 target
+Suite     10 test programs passed with assertions enabled
+
+Verified condition
+Six subprocesses exit 2 with empty stdout and the same diagnostic.
+
+Reproduce from the project root
+./check.sh
+Look for passed InputTest.

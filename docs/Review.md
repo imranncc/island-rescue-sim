@@ -22,3 +22,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 007 | [Run fictional maps from bounded local text files](decisions/007.md) | [Evidence](evidence/007.txt) | [Verification](verification/007.txt) |
 | 008 | [Check reachable islands against an independent flood fill](decisions/008.md) | [Evidence](evidence/008.txt) | [Verification](verification/008.txt) |
 | 009 | [Compare full event traces for three return trips](decisions/009.md) | [Evidence](evidence/009.txt) | [Verification](verification/009.txt) |
+| 010 | [Verify input rejection and document recovery for reviewers](decisions/010.md) | [Evidence](evidence/010.txt) | [Verification](verification/010.txt) |
