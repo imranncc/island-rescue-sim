@@ -1,0 +1,13 @@
+019  Check narrow shores and the final outage index
+
+Result    PASS
+Check     BoundariesTest
+Runtime   JDK 21 with Java 17 target
+Suite     19 test programs passed with assertions enabled
+
+Verified condition
+Compare 61 and 62 points on both axes. Accept 64 misses and reject 65.
+
+Reproduce from the project root
+./check.sh
+Look for passed BoundariesTest.

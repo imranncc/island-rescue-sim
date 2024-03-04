@@ -1,0 +1,28 @@
+019  Check narrow shores and the final outage index
+
+Expected behavior
+Compare 61 and 62 points on both axes. Accept 64 misses and reject 65.
+
+Failure under test
+A width-one row can create a shortcut.
+
+Regression source
+tests/BoundariesTest.java  main()
+
+Test excerpt
+String[] column = new String[32];
+Arrays.fill(column,".");
+column[31] = "C";
+column[0] = "?";
+for (Board b : List.of(new Board(column),new Board("?"+".".repeat(30)+"C"))) {
+    for (int budget : new int[]{61,62}) {
+        var t = Mission.run(b,budget,i -> false);
+        Ledger.check(b,budget,Rules.CLASSIC,t);
+        assert t.last().safe() == budget - 61;
+        assert t.surveyed() == (budget == 61 ? 31 : 32);
+    }
+}
+assert Outages.parse("2048").test(2048);
+String all = String.join(",",java.util.stream.IntStream.rangeClosed(1,64).mapToObj(Integer::toString).toList());
+assert Outages.parse(all).test(64);
+BoardTest.bad(() -> Outages.parse(all + ",65"));
