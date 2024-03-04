@@ -33,3 +33,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 013 | [Unload full parties and resume from known ground](decisions/013.md) | [Evidence](evidence/013.txt) | [Verification](verification/013.txt) |
 | 014 | [Set prices and seats when starting a trip](decisions/014.md) | [Evidence](evidence/014.txt) | [Verification](verification/014.txt) |
 | 015 | [Reconcile every event with the map and remaining balance](decisions/015.md) | [Evidence](evidence/015.txt) | [Verification](verification/015.txt) |
+
+## Scenario stress tests
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 016 | [Cover two prices and three capacities under missed looks](decisions/016.md) | [Evidence](evidence/016.txt) | [Verification](verification/016.txt) |
