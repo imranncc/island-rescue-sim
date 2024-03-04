@@ -29,3 +29,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 011 | [Price the next observation and the final return together](decisions/011.md) | [Evidence](evidence/011.txt) | [Verification](verification/011.txt) |
+| 012 | [Charge failed looks without spending the return reserve](decisions/012.md) | [Evidence](evidence/012.txt) | [Verification](verification/012.txt) |

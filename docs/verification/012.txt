@@ -1,0 +1,13 @@
+012  Charge failed looks without spending the return reserve
+
+Result    PASS
+Check     FareTest
+Runtime   JDK 21 with Java 17 target
+Suite     12 test programs passed with assertions enabled
+
+Verified condition
+Nine points pay for one failed pickup and a safe return. Eleven allow recovery.
+
+Reproduce from the project root
+./check.sh
+Look for passed FareTest.

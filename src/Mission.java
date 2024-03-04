@@ -8,11 +8,14 @@ final class Mission {
     }
 
     private final Board board;
+    private final Rules rules;
     private final Survey survey;
     private final List<Event> events = new ArrayList<>();
     private int position, left, aboard, safe;
 
-    private Mission(Board board, int budget) {
+    private Mission(Board board, int budget, Rules rules) {
+        this.rules = rules;
+        if (budget < rules.close()) throw new IllegalArgumentException("closing reserve");
         if (budget < 0 || budget > 100000) throw new IllegalArgumentException("budget");
         this.board = board;
         position = board.camp;
@@ -21,7 +24,12 @@ final class Mission {
     }
 
     static Result run(Board board, int budget, IntPredicate missing) {
-        return new Mission(board,budget).search(missing);
+        return run(board,budget,missing,Rules.CLASSIC);
+    }
+
+    static Result run(Board board, int budget, IntPredicate missing, Rules rules) {
+        if (rules.seats() < board.size - 1) throw new IllegalArgumentException("capacity");
+        return new Mission(board,budget,rules).search(missing);
     }
 
     private void log(String kind) {
@@ -41,7 +49,9 @@ final class Mission {
     private Result finish(String reason, List<Integer> back) {
         walk(back);
         if (position != board.camp) throw new IllegalStateException("away from camp");
-        safe = aboard;
+        left -= rules.close();
+        if (left < 0) throw new IllegalStateException("closing reserve");
+        safe += aboard;
         aboard = 0;
         log(reason);
         return new Result(reason,survey.count(),List.copyOf(events));
@@ -50,16 +60,17 @@ final class Mission {
     private Result search(IntPredicate missing) {
         int attempt = 0;
         while (true) {
-            if (missing.test(++attempt)) {
+            var home = new Routes(board,survey,position).path(board.camp);
+            for (int tries = 1; tries <= 2; tries++) {
+                if (!rules.permits(left,0,home.size())) return finish("LIMIT",home);
+                left -= rules.look();
+                if (!missing.test(++attempt)) break;
                 log("MISS");
-                if (missing.test(++attempt)) {
-                    log("MISS");
-                    return finish("FAULT",new Routes(board,survey,position).path(board.camp));
-                }
+                if (tries == 2) return finish("FAULT",home);
             }
             if (survey.observe(position)) aboard++;
             log("LOOK");
-            Choice choice = Choice.next(board,survey,position,left);
+            Choice choice = Choice.next(board,survey,position,left,rules);
             if (!choice.reason().equals("SEARCH")) return finish(choice.reason(),choice.steps());
             walk(choice.steps());
         }

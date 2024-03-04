@@ -1,0 +1,24 @@
+012  Charge failed looks without spending the return reserve
+
+Expected behavior
+Nine points pay for one failed pickup and a safe return. Eleven allow recovery.
+
+Failure under test
+A retry can strand a party.
+
+Regression source
+tests/FareTest.java  main()
+
+Test excerpt
+Rules r = new Rules(2,3,5);
+Board b = new Board("C?");
+BoardTest.bad(() -> Mission.run(b,2,i -> false,r));
+assert Mission.run(b,3,i -> false,r).surveyed() == 0;
+assert Mission.run(b,8,i -> false,r).last().left() == 3;
+var exact = Mission.run(b,9,i -> false,r);
+assert exact.last().safe() == 1 && exact.last().left() == 0;
+var blocked = Mission.run(b,9,i -> i==2,r);
+assert blocked.reason().equals("LIMIT") && blocked.last().left() == 0;
+assert blocked.surveyed() == 1 && blocked.last().safe() == 0;
+assert Mission.run(b,11,i -> i==2,r).last().safe() == 1;
+assert Mission.run(b,11,i -> i>=2,r).reason().equals("FAULT");
