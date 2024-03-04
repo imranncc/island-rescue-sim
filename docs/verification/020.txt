@@ -1,0 +1,16 @@
+020  Exercise every tile with a missed first observation
+
+Result    PASS
+Check     EnduranceTest
+Runtime   JDK 21 with Java 17 target
+Suite     20 test programs passed with assertions enabled
+
+Verified condition
+Verify 1023 safe, 1024 misses, 127 full drops and exact expenditure.
+
+Measured output
+dense events=11022 moves=8846 left=89099
+
+Reproduce from the project root
+./check.sh
+Look for passed EnduranceTest.
