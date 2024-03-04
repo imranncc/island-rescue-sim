@@ -1,0 +1,13 @@
+015  Reconcile every event with the map and remaining balance
+
+Result    PASS
+Check     LedgerTest
+Runtime   JDK 21 with Java 17 target
+Suite     15 test programs passed with assertions enabled
+
+Verified condition
+Reject falsified events, wrong counts and a missing termination.
+
+Reproduce from the project root
+./check.sh
+Look for passed LedgerTest.
