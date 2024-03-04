@@ -1,0 +1,13 @@
+017  Generate repeatable islands with adjustable water coverage
+
+Result    PASS
+Check     IslandsTest
+Runtime   JDK 21 with Java 17 target
+Suite     17 test programs passed with assertions enabled
+
+Verified condition
+Check repeatability and increasing water across 32 seeds.
+
+Reproduce from the project root
+./check.sh
+Look for passed IslandsTest.
