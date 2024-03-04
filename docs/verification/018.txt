@@ -1,0 +1,13 @@
+018  Check reachable travelers after rotating rectangular maps
+
+Result    PASS
+Check     SymmetryTest
+Runtime   JDK 21 with Java 17 target
+Suite     18 test programs passed with assertions enabled
+
+Verified condition
+Compare counts at quarter turns and the whole trace after four turns.
+
+Reproduce from the project root
+./check.sh
+Look for passed SymmetryTest.

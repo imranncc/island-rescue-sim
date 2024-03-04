@@ -1,0 +1,23 @@
+018  Check reachable travelers after rotating rectangular maps
+
+Expected behavior
+Compare counts at quarter turns and the whole trace after four turns.
+
+Failure under test
+A square board hides swapped axes.
+
+Regression source
+tests/SymmetryTest.java  main()
+
+Test excerpt
+for (int seed = 0; seed < 20; seed++) {
+    var rows = Islands.scatter(8,5,33,seed);
+    var baseline = complete(rows);
+    for (int turn = 1; turn <= 4; turn++) {
+        rows = rotate(rows);
+        var result = complete(rows);
+        assert result.surveyed() == baseline.surveyed();
+        assert result.last().safe() == baseline.last().safe();
+        if (turn == 4) assert result.equals(baseline);
+    }
+}

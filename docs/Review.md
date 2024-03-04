@@ -40,3 +40,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 016 | [Cover two prices and three capacities under missed looks](decisions/016.md) | [Evidence](evidence/016.txt) | [Verification](verification/016.txt) |
 | 017 | [Generate repeatable islands with adjustable water coverage](decisions/017.md) | [Evidence](evidence/017.txt) | [Verification](verification/017.txt) |
+| 018 | [Check reachable travelers after rotating rectangular maps](decisions/018.md) | [Evidence](evidence/018.txt) | [Verification](verification/018.txt) |
