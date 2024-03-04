@@ -1,0 +1,13 @@
+013  Unload full parties and resume from known ground
+
+Result    PASS
+Check     ShuttleTest
+Runtime   JDK 21 with Java 17 target
+Suite     13 test programs passed with assertions enabled
+
+Verified condition
+One seat delivers both at eleven, only one at ten and retains one after failure.
+
+Reproduce from the project root
+./check.sh
+Look for passed ShuttleTest.

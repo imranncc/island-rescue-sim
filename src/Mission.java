@@ -28,7 +28,6 @@ final class Mission {
     }
 
     static Result run(Board board, int budget, IntPredicate missing, Rules rules) {
-        if (rules.seats() < board.size - 1) throw new IllegalArgumentException("capacity");
         return new Mission(board,budget,rules).search(missing);
     }
 
@@ -70,6 +69,12 @@ final class Mission {
             }
             if (survey.observe(position)) aboard++;
             log("LOOK");
+            if (aboard == rules.seats()) {
+                walk(home);
+                safe += aboard;
+                aboard = 0;
+                log("DROP");
+            }
             Choice choice = Choice.next(board,survey,position,left,rules);
             if (!choice.reason().equals("SEARCH")) return finish(choice.reason(),choice.steps());
             walk(choice.steps());
