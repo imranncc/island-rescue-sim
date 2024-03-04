@@ -1,0 +1,9 @@
+map	budget	misses	rules	reason	surveyed	safe	left
+fork	2	-	0,0,2	LIMIT	2	0	0
+reef	8	-	0,0,1	CLEAR	5	1	0
+ring	100	1,2	2,3,1	FAULT	0	0	93
+pocket	9	2	2,3,1	LIMIT	1	0	0
+pocket	11	2	2,3,1	CLEAR	2	1	0
+split	50	-	0,0,4	CLEAR	4	1	44
+spit	11	-	1,2,1	CLEAR	3	2	0
+spit	12	3,4	1,2,1	FAULT	2	1	0

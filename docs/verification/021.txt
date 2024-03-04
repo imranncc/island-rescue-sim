@@ -1,0 +1,13 @@
+021  Pin rescue outcomes for five more island shapes
+
+Result    PASS
+Check     CasebookTest
+Runtime   JDK 21 with Java 17 target
+Suite     21 test programs passed with assertions enabled
+
+Verified condition
+Check reason, survey count, rescues and balance on eight rows.
+
+Reproduce from the project root
+./check.sh
+Look for passed CasebookTest.

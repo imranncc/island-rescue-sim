@@ -43,3 +43,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 018 | [Check reachable travelers after rotating rectangular maps](decisions/018.md) | [Evidence](evidence/018.txt) | [Verification](verification/018.txt) |
 | 019 | [Check narrow shores and the final outage index](decisions/019.md) | [Evidence](evidence/019.txt) | [Verification](verification/019.txt) |
 | 020 | [Exercise every tile with a missed first observation](decisions/020.md) | [Evidence](evidence/020.txt) | [Verification](verification/020.txt) |
+
+## Comparative experiments
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 021 | [Pin rescue outcomes for five more island shapes](decisions/021.md) | [Evidence](evidence/021.txt) | [Verification](verification/021.txt) |
