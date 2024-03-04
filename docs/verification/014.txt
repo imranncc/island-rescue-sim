@@ -1,0 +1,13 @@
+014  Set prices and seats when starting a trip
+
+Result    PASS
+Check     ProfileTest
+Runtime   JDK 21 with Java 17 target
+Suite     14 test programs passed with assertions enabled
+
+Verified condition
+Reject malformed and oversized profiles. Verify the one-seat CLI case.
+
+Reproduce from the project root
+./check.sh
+Look for passed ProfileTest.
