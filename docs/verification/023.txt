@@ -1,0 +1,13 @@
+023  Measure the cost of exploring the wrong side of a fork
+
+Result    PASS
+Check     HindsightTest
+Runtime   JDK 21 with Java 17 target
+Suite     23 test programs passed with assertions enabled
+
+Verified condition
+Show a lost rescue at two moves and equality on 729 corridor cases.
+
+Reproduce from the project root
+./check.sh
+Look for passed HindsightTest.

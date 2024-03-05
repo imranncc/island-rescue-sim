@@ -50,3 +50,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 021 | [Pin rescue outcomes for five more island shapes](decisions/021.md) | [Evidence](evidence/021.txt) | [Verification](verification/021.txt) |
 | 022 | [Find budget thresholds across successive trips](decisions/022.md) | [Evidence](evidence/022.txt) | [Verification](verification/022.txt) |
+| 023 | [Measure the cost of exploring the wrong side of a fork](decisions/023.md) | [Evidence](evidence/023.txt) | [Verification](verification/023.txt) |
