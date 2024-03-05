@@ -1,0 +1,13 @@
+022  Find budget thresholds across successive trips
+
+Result    PASS
+Check     SweepTest
+Runtime   JDK 21 with Java 17 target
+Suite     22 test programs passed with assertions enabled
+
+Verified condition
+One seat yields thresholds 2, 3, 6 and 11. Two seats finish at nine.
+
+Reproduce from the project root
+./check.sh
+Look for passed SweepTest.
