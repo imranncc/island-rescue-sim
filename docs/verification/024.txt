@@ -1,0 +1,13 @@
+024  Locate the first mismatch in a saved trip
+
+Result    PASS
+Check     TraceTest
+Runtime   JDK 21 with Java 17 target
+Suite     24 test programs passed with assertions enabled
+
+Verified condition
+Reject all eleven single-line edits, an extra line, a missing line and the wrong misses.
+
+Reproduce from the project root
+./check.sh
+Look for passed TraceTest.

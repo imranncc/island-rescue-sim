@@ -28,10 +28,7 @@ public class Shoal {
     public static void main(String[] args) {
         try {
             var result = simulate(args);
-            System.out.println("event tile left aboard safe");
-            for (var e : result.events())
-                System.out.println(e.kind()+" "+e.position()+" "+e.left()+" "+e.aboard()+" "+e.safe());
-            System.out.println("surveyed " + result.surveyed());
+            Trace.lines(result).forEach(System.out::println);
             if (System.out.checkError()) System.exit(3);
         } catch (IOException | IllegalArgumentException ex) {
             System.err.println("Check local map, budget and optional missed attempts.");
