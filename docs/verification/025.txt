@@ -1,0 +1,13 @@
+025  Reproduce the budget and information trade-offs in one run
+
+Result    PASS
+Check     WorkshopTest
+Runtime   JDK 21 with Java 17 target
+Suite     25 test programs passed with assertions enabled
+
+Verified condition
+Compare the first eleven lines and replay the seeded paid trip.
+
+Reproduce from the project root
+./check.sh
+Look for passed WorkshopTest.

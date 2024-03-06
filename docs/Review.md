@@ -52,3 +52,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 022 | [Find budget thresholds across successive trips](decisions/022.md) | [Evidence](evidence/022.txt) | [Verification](verification/022.txt) |
 | 023 | [Measure the cost of exploring the wrong side of a fork](decisions/023.md) | [Evidence](evidence/023.txt) | [Verification](verification/023.txt) |
 | 024 | [Locate the first mismatch in a saved trip](decisions/024.md) | [Evidence](evidence/024.txt) | [Verification](verification/024.txt) |
+| 025 | [Reproduce the budget and information trade-offs in one run](decisions/025.md) | [Evidence](evidence/025.txt) | [Verification](verification/025.txt) |
