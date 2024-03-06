@@ -1,0 +1,13 @@
+026  Freeze event lists when accepting a trip result
+
+Result    PASS
+Check     IntegrityTest.check26
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Clear the source list and attempt to change the result. Both leave one event.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.

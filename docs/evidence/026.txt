@@ -1,0 +1,19 @@
+026  Freeze event lists when accepting a trip result
+
+Expected behavior
+Clear the source list and attempt to change the result. Both leave one event.
+
+Failure under test
+An imported mutable list can erase its terminal event.
+
+Regression source
+tests/IntegrityTest.java  check26()
+
+Test excerpt
+var events = new ArrayList<Mission.Event>();
+events.add(new Mission.Event("CLEAR",0,0,0,0));
+var trip = new Mission.Result("CLEAR",0,events);
+events.clear();
+assert trip.events().size() == 1;
+try { trip.events().clear(); throw new AssertionError(); }
+catch (UnsupportedOperationException expected) {}

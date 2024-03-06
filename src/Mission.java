@@ -4,6 +4,7 @@ import java.util.function.IntPredicate;
 final class Mission {
     record Event(String kind, int position, int left, int aboard, int safe) {}
     record Result(String reason, int surveyed, List<Event> events) {
+        Result { events = List.copyOf(events); }
         Event last() { return events.get(events.size() - 1); }
     }
 
