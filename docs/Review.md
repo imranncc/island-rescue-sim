@@ -59,3 +59,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 026 | [Freeze event lists when accepting a trip result](decisions/026.md) | [Evidence](evidence/026.txt) | [Verification](verification/026.txt) |
+| 027 | [Reject imported balances outside the playable range](decisions/027.md) | [Evidence](evidence/027.txt) | [Verification](verification/027.txt) |

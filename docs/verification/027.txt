@@ -1,0 +1,13 @@
+027  Reject imported balances outside the playable range
+
+Result    PASS
+Check     IntegrityTest.check27
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Accept 100000 and reject a consistent 100001-point log.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.

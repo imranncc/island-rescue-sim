@@ -26,6 +26,7 @@ final class Ledger {
     }
 
     static void check(Board b, int budget, Rules rules, Mission.Result trip) {
+        require(budget >= rules.close() && budget <= 100000,0);
         boolean[] seen = new boolean[b.size], known = new boolean[b.size];
         known[b.camp] = true;
         int p = b.camp, left = budget, safe = 0, load = 0, surveyed = 0, misses = 0, line = 0;

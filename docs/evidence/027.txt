@@ -1,0 +1,16 @@
+027  Reject imported balances outside the playable range
+
+Expected behavior
+Accept 100000 and reject a consistent 100001-point log.
+
+Failure under test
+A fabricated balance can pass arithmetic checks.
+
+Regression source
+tests/IntegrityTest.java  check27()
+
+Test excerpt
+Board b = new Board("C");
+Ledger.check(b,100000,Rules.CLASSIC,Mission.run(b,100000,i -> false));
+var log = List.of(new Mission.Event("LOOK",0,100001,0,0),new Mission.Event("CLEAR",0,100001,0,0));
+BoardTest.bad(() -> Ledger.check(b,100001,Rules.CLASSIC,new Mission.Result("CLEAR",1,log)));
