@@ -34,6 +34,8 @@ final class Ledger {
         for (var e : trip.events()) {
             line++;
             require(!ended,line);
+            if (misses == 1 && left >= distance(b,known,p) + rules.close() + rules.look())
+                require(e.kind().equals("LOOK") || e.kind().equals("MISS"),line);
             switch (e.kind()) {
                 case "MOVE" -> {
                     require(b.neighbors(p).contains(e.position()) && known[e.position()],line);

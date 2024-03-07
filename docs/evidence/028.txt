@@ -1,0 +1,19 @@
+028  Keep an affordable retry on the tile that missed
+
+Expected behavior
+Reject a missed pickup followed by an affordable retreat.
+
+Failure under test
+A miss can be followed by a silent retreat even when a retry is free.
+
+Regression source
+tests/IntegrityTest.java  check28()
+
+Test excerpt
+Board b = new Board("C?");
+var t = Mission.run(b,2,i -> i==2);
+var log = new ArrayList<>(t.events());
+log.remove(3);
+log.set(4,new Mission.Event("LIMIT",0,0,0,0));
+BoardTest.bad(() -> Ledger.check(b,2,Rules.CLASSIC,new Mission.Result("LIMIT",1,log)));
+Ledger.check(b,2,Rules.CLASSIC,t);

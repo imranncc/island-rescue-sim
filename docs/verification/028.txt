@@ -1,0 +1,13 @@
+028  Keep an affordable retry on the tile that missed
+
+Result    PASS
+Check     IntegrityTest.check28
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Reject a missed pickup followed by an affordable retreat.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.

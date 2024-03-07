@@ -60,3 +60,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 026 | [Freeze event lists when accepting a trip result](decisions/026.md) | [Evidence](evidence/026.txt) | [Verification](verification/026.txt) |
 | 027 | [Reject imported balances outside the playable range](decisions/027.md) | [Evidence](evidence/027.txt) | [Verification](verification/027.txt) |
+| 028 | [Keep an affordable retry on the tile that missed](decisions/028.md) | [Evidence](evidence/028.txt) | [Verification](verification/028.txt) |
