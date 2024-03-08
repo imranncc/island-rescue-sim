@@ -71,6 +71,12 @@ final class Ledger {
                     boolean complete = true;
                     for (int q = 0; q < b.size; q++) if (known[q] && !seen[q]) complete = false;
                     require(complete == e.kind().equals("CLEAR"),line);
+                    if (e.kind().equals("LIMIT")) {
+                        for (int q = 0; q < b.size; q++) {
+                            if (known[q] && !seen[q])
+                                require(left < 2*distance(b,known,q) + rules.look() + rules.close(),line);
+                        }
+                    }
                     left -= rules.close();
                     safe += load;
                     load = 0;

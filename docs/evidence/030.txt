@@ -1,0 +1,16 @@
+030  Reject a budget cutoff that still funds a round trip
+
+Expected behavior
+Reject an immediate cutoff at two points but accept the same log at one.
+
+Failure under test
+An early LIMIT can disguise an unexplored affordable tile.
+
+Regression source
+tests/IntegrityTest.java  check30()
+
+Test excerpt
+Board b = new Board("C?");
+var log = List.of(new Mission.Event("LOOK",0,2,0,0),new Mission.Event("LIMIT",0,2,0,0));
+BoardTest.bad(() -> Ledger.check(b,2,Rules.CLASSIC,new Mission.Result("LIMIT",1,log)));
+Ledger.check(b,1,Rules.CLASSIC,Mission.run(b,1,i -> false));

@@ -1,0 +1,13 @@
+030  Reject a budget cutoff that still funds a round trip
+
+Result    PASS
+Check     IntegrityTest.check30
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Reject an immediate cutoff at two points but accept the same log at one.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.

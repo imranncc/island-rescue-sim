@@ -62,3 +62,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 027 | [Reject imported balances outside the playable range](decisions/027.md) | [Evidence](evidence/027.txt) | [Verification](verification/027.txt) |
 | 028 | [Keep an affordable retry on the tile that missed](decisions/028.md) | [Evidence](evidence/028.txt) | [Verification](verification/028.txt) |
 | 029 | [Require direct returns after a fault or a full pickup](decisions/029.md) | [Evidence](evidence/029.txt) | [Verification](verification/029.txt) |
+| 030 | [Reject a budget cutoff that still funds a round trip](decisions/030.md) | [Evidence](evidence/030.txt) | [Verification](verification/030.txt) |

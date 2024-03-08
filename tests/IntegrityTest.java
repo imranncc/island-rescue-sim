@@ -6,6 +6,7 @@ class IntegrityTest {
         check27();
         check28();
         check29();
+        check30();
     }
 
     static void check26() throws Exception {
@@ -49,5 +50,12 @@ class IntegrityTest {
         var skipped = new ArrayList<>(t.events());
         skipped.remove(4);
         BoardTest.bad(() -> Ledger.check(b,4,r,new Mission.Result("LIMIT",2,skipped)));
+    }
+
+    static void check30() throws Exception {
+        Board b = new Board("C?");
+        var log = List.of(new Mission.Event("LOOK",0,2,0,0),new Mission.Event("LIMIT",0,2,0,0));
+        BoardTest.bad(() -> Ledger.check(b,2,Rules.CLASSIC,new Mission.Result("LIMIT",1,log)));
+        Ledger.check(b,1,Rules.CLASSIC,Mission.run(b,1,i -> false));
     }
 }
