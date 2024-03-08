@@ -1,0 +1,13 @@
+031  Check missed attempts against the declared fault schedule
+
+Result    PASS
+Check     IntegrityTest.check31
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Accept an unused future miss and reject a shifted second attempt.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.

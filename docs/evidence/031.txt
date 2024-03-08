@@ -1,0 +1,15 @@
+031  Check missed attempts against the declared fault schedule
+
+Expected behavior
+Accept an unused future miss and reject a shifted second attempt.
+
+Failure under test
+An otherwise legal trip can have the wrong retry cause.
+
+Regression source
+tests/IntegrityTest.java  check31()
+
+Test excerpt
+var t = Mission.run(new Board("C?"),2,i -> i==2);
+Receipts.schedule(t,"2,99");
+BoardTest.bad(() -> Receipts.schedule(t,"3"));
