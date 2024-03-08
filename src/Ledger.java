@@ -36,6 +36,11 @@ final class Ledger {
             require(!ended,line);
             if (misses == 1 && left >= distance(b,known,p) + rules.close() + rules.look())
                 require(e.kind().equals("LOOK") || e.kind().equals("MISS"),line);
+            if (misses == 2 || load == rules.seats()) {
+                if (p == b.camp) require(e.kind().equals(misses == 2 ? "FAULT" : "DROP"),line);
+                else require(e.kind().equals("MOVE") && b.neighbors(p).contains(e.position())
+                        && distance(b,known,e.position()) == distance(b,known,p)-1,line);
+            }
             switch (e.kind()) {
                 case "MOVE" -> {
                     require(b.neighbors(p).contains(e.position()) && known[e.position()],line);

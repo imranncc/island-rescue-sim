@@ -1,0 +1,13 @@
+029  Require direct returns after a fault or a full pickup
+
+Result    PASS
+Check     IntegrityTest.check29
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Reject a full-party return that steps away from camp and a missing drop.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.
