@@ -1,0 +1,15 @@
+033  Read event rows without silently repairing bad fields
+
+Expected behavior
+Accept the largest legal tile and reject bad kinds, extra spaces, signs and overflows.
+
+Failure under test
+Loose tokenization accepts shifted columns or signed balances.
+
+Regression source
+tests/RecordTest.java  check33()
+
+Test excerpt
+assert TripFile.event("MOVE 1023 0 0 1").position() == 1023;
+for (String s : List.of("MOVE 1024 0 0 1","MOVE  1 0 0 1","MOVE 1 +1 0 1","GO 1 0 0 0","MOVE 1 01 0 0"))
+    BoardTest.bad(() -> TripFile.event(s));

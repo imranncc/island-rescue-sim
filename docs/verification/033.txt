@@ -1,0 +1,13 @@
+033  Read event rows without silently repairing bad fields
+
+Result    PASS
+Check     RecordTest.check33
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Accept the largest legal tile and reject bad kinds, extra spaces, signs and overflows.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

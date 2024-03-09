@@ -65,3 +65,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 030 | [Reject a budget cutoff that still funds a round trip](decisions/030.md) | [Evidence](evidence/030.txt) | [Verification](verification/030.txt) |
 | 031 | [Check missed attempts against the declared fault schedule](decisions/031.md) | [Evidence](evidence/031.txt) | [Verification](verification/031.txt) |
 | 032 | [Separate movement, successful looks and misses on the bill](decisions/032.md) | [Evidence](evidence/032.txt) | [Verification](verification/032.txt) |
+
+## Portable trip records
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 033 | [Read event rows without silently repairing bad fields](decisions/033.md) | [Evidence](evidence/033.txt) | [Verification](verification/033.txt) |
