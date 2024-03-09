@@ -11,4 +11,23 @@ final class Receipts {
                 throw new IllegalArgumentException("attempt " + n);
         }
     }
+
+    record Bill(int moves, int looks, int misses, int closing, int unspent) {
+        int spent() { return moves + looks + misses + closing; }
+    }
+
+    static Bill bill(Board board, int budget, Rules rules, Mission.Result trip) {
+        Ledger.check(board,budget,rules,trip);
+        int move = 0, look = 0, miss = 0;
+        for (var event : trip.events()) {
+            switch (event.kind()) {
+                case "MOVE" -> move++;
+                case "LOOK" -> look += rules.look();
+                case "MISS" -> miss += rules.look();
+            }
+        }
+        var bill = new Bill(move,look,miss,rules.close(),trip.last().left());
+        if (bill.spent()+bill.unspent() != budget) throw new IllegalArgumentException("balance");
+        return bill;
+    }
 }

@@ -1,0 +1,16 @@
+032  Separate movement, successful looks and misses on the bill
+
+Expected behavior
+Reconcile a twelve-point trip with one point unused.
+
+Failure under test
+Combining look and miss fees obscures failed work.
+
+Regression source
+tests/IntegrityTest.java  check32()
+
+Test excerpt
+var b = new Board("C?");
+var r = new Rules(2,3,1);
+assert Receipts.bill(b,12,r,Mission.run(b,12,i -> i==2,r))
+        .equals(new Receipts.Bill(2,4,2,3,1));

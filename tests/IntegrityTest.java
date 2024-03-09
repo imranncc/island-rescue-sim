@@ -8,6 +8,7 @@ class IntegrityTest {
         check29();
         check30();
         check31();
+        check32();
     }
 
     static void check26() throws Exception {
@@ -64,5 +65,12 @@ class IntegrityTest {
         var t = Mission.run(new Board("C?"),2,i -> i==2);
         Receipts.schedule(t,"2,99");
         BoardTest.bad(() -> Receipts.schedule(t,"3"));
+    }
+
+    static void check32() throws Exception {
+        var b = new Board("C?");
+        var r = new Rules(2,3,1);
+        assert Receipts.bill(b,12,r,Mission.run(b,12,i -> i==2,r))
+                .equals(new Receipts.Bill(2,4,2,3,1));
     }
 }

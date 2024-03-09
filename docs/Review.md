@@ -64,3 +64,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 029 | [Require direct returns after a fault or a full pickup](decisions/029.md) | [Evidence](evidence/029.txt) | [Verification](verification/029.txt) |
 | 030 | [Reject a budget cutoff that still funds a round trip](decisions/030.md) | [Evidence](evidence/030.txt) | [Verification](verification/030.txt) |
 | 031 | [Check missed attempts against the declared fault schedule](decisions/031.md) | [Evidence](evidence/031.txt) | [Verification](verification/031.txt) |
+| 032 | [Separate movement, successful looks and misses on the bill](decisions/032.md) | [Evidence](evidence/032.txt) | [Verification](verification/032.txt) |

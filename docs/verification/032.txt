@@ -1,0 +1,13 @@
+032  Separate movement, successful looks and misses on the bill
+
+Result    PASS
+Check     IntegrityTest.check32
+Runtime   JDK 21 with Java 17 target
+Suite     26 test programs passed with assertions enabled
+
+Verified condition
+Reconcile a twelve-point trip with one point unused.
+
+Reproduce from the project root
+./check.sh
+Look for passed IntegrityTest.
