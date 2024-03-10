@@ -31,4 +31,28 @@ final class TripFile {
         }
         return new Mission.Result(events.get(events.size()-1).kind(),number(footer.substring(9),1024),events);
     }
+
+    record Ticket(Board board, int budget, Rules rules, String misses) {
+        Ticket {
+            if (budget < rules.close() || budget > 100000) throw new IllegalArgumentException("budget");
+            Outages.parse(misses);
+        }
+
+        String header() {
+            var cells = new StringBuilder();
+            for (int p = 0; p < board.size; p++) {
+                if (p > 0 && p % board.width == 0) cells.append('/');
+                cells.append(board.tile(p));
+            }
+            return "SHOAL1 " + cells + " " + budget + " " + misses + " "
+                    + rules.look() + "," + rules.close() + "," + rules.seats();
+        }
+    }
+
+    static Ticket ticket(String text) {
+        if (text.length() > 1440) throw new IllegalArgumentException("header size");
+        String[] f = text.split(" ",-1);
+        if (f.length != 5 || !f[0].equals("SHOAL1")) throw new IllegalArgumentException("version");
+        return new Ticket(new Board(f[1].split("/",-1)),number(f[2],100000),Shoal.rules(f[4]),f[3]);
+    }
 }

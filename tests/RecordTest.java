@@ -4,6 +4,7 @@ class RecordTest {
     public static void main(String[] args) throws Exception {
         check33();
         check34();
+        check35();
     }
 
     static void check33() throws Exception {
@@ -19,5 +20,12 @@ class RecordTest {
         twice.add(10,lines.get(9));
         BoardTest.bad(() -> TripFile.decode(twice));
         BoardTest.bad(() -> TripFile.decode(lines.subList(0,10)));
+    }
+
+    static void check35() throws Exception {
+        String s = "SHOAL1 C?/.# 7 3,4 1,2,1";
+        assert TripFile.ticket(s).header().equals(s);
+        BoardTest.bad(() -> TripFile.ticket(s.replace("SHOAL1","SHOAL2")));
+        BoardTest.bad(() -> TripFile.ticket(s.replace(" 7 "," 1 ")));
     }
 }

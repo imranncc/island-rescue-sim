@@ -1,0 +1,13 @@
+035  Bind the map, prices and outage list to each replay
+
+Result    PASS
+Check     RecordTest.check35
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Preserve row boundaries and reject unknown versions or an impossible closing fee.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

@@ -1,0 +1,16 @@
+035  Bind the map, prices and outage list to each replay
+
+Expected behavior
+Preserve row boundaries and reject unknown versions or an impossible closing fee.
+
+Failure under test
+A map with the same number of cells can have different neighbors.
+
+Regression source
+tests/RecordTest.java  check35()
+
+Test excerpt
+String s = "SHOAL1 C?/.# 7 3,4 1,2,1";
+assert TripFile.ticket(s).header().equals(s);
+BoardTest.bad(() -> TripFile.ticket(s.replace("SHOAL1","SHOAL2")));
+BoardTest.bad(() -> TripFile.ticket(s.replace(" 7 "," 1 ")));
