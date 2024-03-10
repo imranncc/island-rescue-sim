@@ -1,0 +1,13 @@
+036  Inspect a trip receipt without rerunning the explorer
+
+Result    PASS
+Check     RecordTest.check36
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Accept the original receipt and reject edits to its prices and outage list.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

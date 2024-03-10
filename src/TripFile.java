@@ -55,4 +55,20 @@ final class TripFile {
         if (f.length != 5 || !f[0].equals("SHOAL1")) throw new IllegalArgumentException("version");
         return new Ticket(new Board(f[1].split("/",-1)),number(f[2],100000),Shoal.rules(f[4]),f[3]);
     }
+
+    static List<String> capture(Ticket t) {
+        var result = Mission.run(t.board,t.budget,Outages.parse(t.misses),t.rules);
+        var rows = new ArrayList<String>();
+        rows.add(t.header());
+        rows.addAll(Trace.lines(result));
+        return List.copyOf(rows);
+    }
+
+    static Receipts.Bill inspect(List<String> lines) {
+        if (lines.isEmpty()) throw new IllegalArgumentException("missing ticket");
+        Ticket t = ticket(lines.get(0));
+        var result = decode(lines.subList(1,lines.size()));
+        Receipts.schedule(result,t.misses);
+        return Receipts.bill(t.board,t.budget,t.rules,result);
+    }
 }

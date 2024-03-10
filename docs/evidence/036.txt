@@ -1,0 +1,18 @@
+036  Inspect a trip receipt without rerunning the explorer
+
+Expected behavior
+Accept the original receipt and reject edits to its prices and outage list.
+
+Failure under test
+Changing a fee or the fault list can leave a plausible ending.
+
+Regression source
+tests/RecordTest.java  check36()
+
+Test excerpt
+var lines = new ArrayList<>(TripFile.capture(TripFile.ticket("SHOAL1 C? 11 2 2,3,1")));
+assert TripFile.inspect(lines).spent() == 11;
+lines.set(0,"SHOAL1 C? 11 - 2,3,1");
+BoardTest.bad(() -> TripFile.inspect(lines));
+lines.set(0,"SHOAL1 C? 11 2 1,3,1");
+BoardTest.bad(() -> TripFile.inspect(lines));

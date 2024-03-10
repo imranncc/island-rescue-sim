@@ -5,6 +5,7 @@ class RecordTest {
         check33();
         check34();
         check35();
+        check36();
     }
 
     static void check33() throws Exception {
@@ -27,5 +28,14 @@ class RecordTest {
         assert TripFile.ticket(s).header().equals(s);
         BoardTest.bad(() -> TripFile.ticket(s.replace("SHOAL1","SHOAL2")));
         BoardTest.bad(() -> TripFile.ticket(s.replace(" 7 "," 1 ")));
+    }
+
+    static void check36() throws Exception {
+        var lines = new ArrayList<>(TripFile.capture(TripFile.ticket("SHOAL1 C? 11 2 2,3,1")));
+        assert TripFile.inspect(lines).spent() == 11;
+        lines.set(0,"SHOAL1 C? 11 - 2,3,1");
+        BoardTest.bad(() -> TripFile.inspect(lines));
+        lines.set(0,"SHOAL1 C? 11 2 1,3,1");
+        BoardTest.bad(() -> TripFile.inspect(lines));
     }
 }
