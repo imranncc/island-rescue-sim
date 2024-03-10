@@ -1,0 +1,13 @@
+034  Require one terminal event before the survey footer
+
+Result    PASS
+Check     RecordTest.check34
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Round-trip the old interrupted example and reject a repeated ending or missing footer.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

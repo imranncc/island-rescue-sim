@@ -1,0 +1,18 @@
+034  Require one terminal event before the survey footer
+
+Expected behavior
+Round-trip the old interrupted example and reject a repeated ending or missing footer.
+
+Failure under test
+A duplicated terminal event can make truncation look complete.
+
+Regression source
+tests/RecordTest.java  check34()
+
+Test excerpt
+var lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/interrupted.txt"));
+assert Trace.lines(TripFile.decode(lines)).equals(lines);
+var twice = new ArrayList<>(lines);
+twice.add(10,lines.get(9));
+BoardTest.bad(() -> TripFile.decode(twice));
+BoardTest.bad(() -> TripFile.decode(lines.subList(0,10)));

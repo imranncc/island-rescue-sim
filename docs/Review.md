@@ -71,3 +71,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 033 | [Read event rows without silently repairing bad fields](decisions/033.md) | [Evidence](evidence/033.txt) | [Verification](verification/033.txt) |
+| 034 | [Require one terminal event before the survey footer](decisions/034.md) | [Evidence](evidence/034.txt) | [Verification](verification/034.txt) |
