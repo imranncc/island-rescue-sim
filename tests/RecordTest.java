@@ -6,6 +6,7 @@ class RecordTest {
         check34();
         check35();
         check36();
+        check37();
     }
 
     static void check33() throws Exception {
@@ -37,5 +38,13 @@ class RecordTest {
         BoardTest.bad(() -> TripFile.inspect(lines));
         lines.set(0,"SHOAL1 C? 11 2 1,3,1");
         BoardTest.bad(() -> TripFile.inspect(lines));
+    }
+
+    static void check37() throws Exception {
+        var west = List.of("SHOAL1 .C. 2 - 0,0,1","event tile left aboard safe","LOOK 1 2 0 0",
+                "MOVE 0 1 0 0","LOOK 0 1 0 0","MOVE 1 0 0 0","LIMIT 1 0 0 0","surveyed 2");
+        assert TripFile.inspect(west).spent() == 2;
+        BoardTest.bad(() -> TripFile.exact(west));
+        TripFile.exact(TripFile.capture(TripFile.ticket(west.get(0))));
     }
 }

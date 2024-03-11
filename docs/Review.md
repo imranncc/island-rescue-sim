@@ -74,3 +74,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 034 | [Require one terminal event before the survey footer](decisions/034.md) | [Evidence](evidence/034.txt) | [Verification](verification/034.txt) |
 | 035 | [Bind the map, prices and outage list to each replay](decisions/035.md) | [Evidence](evidence/035.txt) | [Verification](verification/035.txt) |
 | 036 | [Inspect a trip receipt without rerunning the explorer](decisions/036.md) | [Evidence](evidence/036.txt) | [Verification](verification/036.txt) |
+| 037 | [Distinguish a balanced trip from the chosen tie order](decisions/037.md) | [Evidence](evidence/037.txt) | [Verification](verification/037.txt) |

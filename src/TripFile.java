@@ -71,4 +71,10 @@ final class TripFile {
         Receipts.schedule(result,t.misses);
         return Receipts.bill(t.board,t.budget,t.rules,result);
     }
+
+    static void exact(List<String> lines) {
+        inspect(lines);
+        Ticket t = ticket(lines.get(0));
+        Trace.verify(t.board,t.budget,t.rules,t.misses,lines.subList(1,lines.size()));
+    }
 }

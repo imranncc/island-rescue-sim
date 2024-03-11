@@ -1,0 +1,13 @@
+037  Distinguish a balanced trip from the chosen tie order
+
+Result    PASS
+Check     RecordTest.check37
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Validate a legal westward trip in accounting mode and reject it in exact mode.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.
