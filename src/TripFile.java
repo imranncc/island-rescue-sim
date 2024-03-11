@@ -77,4 +77,28 @@ final class TripFile {
         Ticket t = ticket(lines.get(0));
         Trace.verify(t.board,t.budget,t.rules,t.misses,lines.subList(1,lines.size()));
     }
+
+    static List<String> read(java.io.InputStream in) throws java.io.IOException {
+        List<String> lines = new ArrayList<>();
+        StringBuilder row = new StringBuilder();
+        boolean cr = false;
+        for (int c; (c = in.read()) >= 0;) {
+            if (cr && c != '\n') throw new IllegalArgumentException("line ending");
+            cr = c == '\r';
+            if (cr) continue;
+            if (c == '\n') {
+                if (lines.size() >= 103076) throw new IllegalArgumentException("too many lines");
+                lines.add(row.toString());
+                row.setLength(0);
+            } else {
+                if (c < 32 || c > 126 || row.length() >= (lines.isEmpty() ? 1440 : 64))
+                    throw new IllegalArgumentException("bad text");
+                row.append((char)c);
+            }
+        }
+        if (cr || (row.length() != 0 && lines.size() >= 103076))
+            throw new IllegalArgumentException("incomplete record");
+        if (row.length() > 0) lines.add(row.toString());
+        return lines;
+    }
 }

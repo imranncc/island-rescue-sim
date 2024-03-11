@@ -1,0 +1,17 @@
+038  Bound receipt input before creating event objects
+
+Expected behavior
+Allow CRLF and an unterminated final row. Reject oversized events, bare CR and NUL.
+
+Failure under test
+A short header can be followed by a huge line or hidden control bytes.
+
+Regression source
+tests/RecordTest.java  check38()
+
+Test excerpt
+assert TripFile.read(new java.io.ByteArrayInputStream("one\r\ntwo".getBytes())).equals(List.of("one","two"));
+for (String s : List.of("x\n"+"A".repeat(65),"x\r","x\0y","x".repeat(1441))) {
+    try { TripFile.read(new java.io.ByteArrayInputStream(s.getBytes())); throw new AssertionError(); }
+    catch (IllegalArgumentException expected) {}
+}

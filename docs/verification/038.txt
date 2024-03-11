@@ -1,0 +1,13 @@
+038  Bound receipt input before creating event objects
+
+Result    PASS
+Check     RecordTest.check38
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Allow CRLF and an unterminated final row. Reject oversized events, bare CR and NUL.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

@@ -7,6 +7,7 @@ class RecordTest {
         check35();
         check36();
         check37();
+        check38();
     }
 
     static void check33() throws Exception {
@@ -46,5 +47,13 @@ class RecordTest {
         assert TripFile.inspect(west).spent() == 2;
         BoardTest.bad(() -> TripFile.exact(west));
         TripFile.exact(TripFile.capture(TripFile.ticket(west.get(0))));
+    }
+
+    static void check38() throws Exception {
+        assert TripFile.read(new java.io.ByteArrayInputStream("one\r\ntwo".getBytes())).equals(List.of("one","two"));
+        for (String s : List.of("x\n"+"A".repeat(65),"x\r","x\0y","x".repeat(1441))) {
+            try { TripFile.read(new java.io.ByteArrayInputStream(s.getBytes())); throw new AssertionError(); }
+            catch (IllegalArgumentException expected) {}
+        }
     }
 }
