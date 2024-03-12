@@ -1,0 +1,13 @@
+039  Capture and check a complete trip through standard streams
+
+Result    PASS
+Check     RecordTest.check39
+Runtime   JDK 21 with Java 17 target
+Suite     27 test programs passed with assertions enabled
+
+Verified condition
+Match the supplied receipt line for line and check both modes.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecordTest.

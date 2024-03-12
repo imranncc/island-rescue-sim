@@ -1,0 +1,16 @@
+039  Capture and check a complete trip through standard streams
+
+Expected behavior
+Match the supplied receipt line for line and check both modes.
+
+Failure under test
+A replay tool can validate the wrong mode or accept a stale fixture.
+
+Regression source
+tests/RecordTest.java  check39()
+
+Test excerpt
+var lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/receipt.txt"));
+assert TripFile.capture(TripFile.ticket(lines.get(0))).equals(lines);
+for (String mode : List.of("inspect","exact")) assert TripFile.report(mode,lines).equals(mode+" spent=11 left=0");
+BoardTest.bad(() -> TripFile.report("unknown",lines));

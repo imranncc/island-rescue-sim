@@ -8,6 +8,7 @@ class RecordTest {
         check36();
         check37();
         check38();
+        check39();
     }
 
     static void check33() throws Exception {
@@ -55,5 +56,12 @@ class RecordTest {
             try { TripFile.read(new java.io.ByteArrayInputStream(s.getBytes())); throw new AssertionError(); }
             catch (IllegalArgumentException expected) {}
         }
+    }
+
+    static void check39() throws Exception {
+        var lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/receipt.txt"));
+        assert TripFile.capture(TripFile.ticket(lines.get(0))).equals(lines);
+        for (String mode : List.of("inspect","exact")) assert TripFile.report(mode,lines).equals(mode+" spent=11 left=0");
+        BoardTest.bad(() -> TripFile.report("unknown",lines));
     }
 }

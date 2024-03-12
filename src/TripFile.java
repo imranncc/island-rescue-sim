@@ -101,4 +101,24 @@ final class TripFile {
         if (row.length() > 0) lines.add(row.toString());
         return lines;
     }
+
+    static String report(String mode,List<String> rows) {
+        if (mode.equals("exact")) exact(rows);
+        else if (!mode.equals("inspect")) throw new IllegalArgumentException("mode");
+        var bill = inspect(rows);
+        return mode + " spent=" + bill.spent() + " left=" + bill.unspent();
+    }
+
+    public static void main(String[] args) {
+        try {
+            if (args.length == 2 && args[0].equals("capture"))
+                capture(ticket(args[1])).forEach(System.out::println);
+            else if (args.length == 1) System.out.println(report(args[0],read(new java.io.BufferedInputStream(System.in))));
+            else throw new IllegalArgumentException("usage");
+            if (System.out.checkError()) System.exit(3);
+        } catch (IllegalArgumentException | java.io.IOException e) {
+            System.err.println("Check the receipt and mode.");
+            System.exit(2);
+        }
+    }
 }

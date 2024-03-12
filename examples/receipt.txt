@@ -1,0 +1,10 @@
+SHOAL1 C? 11 2 2,3,1
+event tile left aboard safe
+LOOK 0 9 0 0
+MOVE 1 8 0 0
+MISS 1 6 0 0
+LOOK 1 4 1 0
+MOVE 0 3 1 0
+DROP 0 3 0 1
+CLEAR 0 0 0 1
+surveyed 2
