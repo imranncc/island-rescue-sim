@@ -59,4 +59,19 @@ final class Coast {
         }
         return d;
     }
+
+    List<Integer> returnWalk(int p) {
+        entry(p);
+        int[] back = homeTimes();
+        if (back[p] == Integer.MAX_VALUE) return List.of();
+        var walk = new ArrayList<Integer>();
+        walk.add(p);
+        while (p != board.camp) {
+            int before = back[p];
+            p = board.neighbors(p).stream().filter(q -> cost[q]>0 && back[q]==before-cost[q])
+                    .findFirst().orElseThrow();
+            walk.add(p);
+        }
+        return List.copyOf(walk);
+    }
 }

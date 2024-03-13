@@ -1,0 +1,13 @@
+044  Reconstruct a cheapest return with stable ties
+
+Result    PASS
+Check     CoastTest.check44
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+Choose north before west on an open square and return no walk across water.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.

@@ -86,3 +86,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 041 | [Charge the destination on each step of a walk](decisions/041.md) | [Evidence](evidence/041.txt) | [Verification](verification/041.txt) |
 | 042 | [Choose a longer walk when it reaches the traveler sooner](decisions/042.md) | [Evidence](evidence/042.txt) | [Verification](verification/042.txt) |
 | 043 | [Compute home times against the direction of entry fees](decisions/043.md) | [Evidence](evidence/043.txt) | [Verification](verification/043.txt) |
+| 044 | [Reconstruct a cheapest return with stable ties](decisions/044.md) | [Evidence](evidence/044.txt) | [Verification](verification/044.txt) |

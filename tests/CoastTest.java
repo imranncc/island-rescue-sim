@@ -6,6 +6,7 @@ class CoastTest {
         check41();
         check42();
         check43();
+        check44();
     }
 
     static void check40() throws Exception {
@@ -33,5 +34,12 @@ class CoastTest {
         int[] back = c.homeTimes();
         assert back[1]==1;
         for (int p=0;p<c.board.size;p++) if (c.board.tile(p)!='#') assert back[p]==c.costs(p)[0];
+    }
+
+    static void check44() throws Exception {
+        assert new Coast("C.","..").returnWalk(3).equals(List.of(3,1,0));
+        assert new Coast("C#?").returnWalk(2).isEmpty();
+        var c = new Coast("C9?","...");
+        assert c.duration(c.returnWalk(2))==4;
     }
 }
