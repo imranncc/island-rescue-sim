@@ -1,0 +1,16 @@
+041  Charge the destination on each step of a walk
+
+Expected behavior
+A single step costs nine out and one back. Reject jumps and row wrap.
+
+Failure under test
+Doubling the outward price overstates the return.
+
+Regression source
+tests/CoastTest.java  check41()
+
+Test excerpt
+var c = new Coast("C9","..");
+assert c.duration(List.of(0,1))==9 && c.duration(List.of(1,0))==1;
+BoardTest.bad(() -> c.duration(List.of(1,2)));
+BoardTest.bad(() -> c.duration(List.of(0,3)));

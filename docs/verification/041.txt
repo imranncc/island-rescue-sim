@@ -1,0 +1,13 @@
+041  Charge the destination on each step of a walk
+
+Result    PASS
+Check     CoastTest.check41
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+A single step costs nine out and one back. Reject jumps and row wrap.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.

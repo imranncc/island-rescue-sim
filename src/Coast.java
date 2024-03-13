@@ -17,4 +17,17 @@ final class Coast {
         if (p < 0 || p >= board.size || cost[p] == 0) throw new IllegalArgumentException("land");
         return cost[p];
     }
+
+    int duration(List<Integer> walk) {
+        if (walk.isEmpty()) throw new IllegalArgumentException("start");
+        int p = walk.get(0), total = 0;
+        entry(p);
+        for (int i=1; i<walk.size(); i++) {
+            int next = walk.get(i);
+            if (!board.neighbors(p).contains(next)) throw new IllegalArgumentException("edge");
+            total = Math.addExact(total,entry(next));
+            p = next;
+        }
+        return total;
+    }
 }
