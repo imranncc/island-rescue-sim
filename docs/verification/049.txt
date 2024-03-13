@@ -1,0 +1,13 @@
+049  Compare waiting at a crossing with walking around it
+
+Result    PASS
+Check     TideTest.check49
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+The same crossing favors a detour at zero and a direct trip at seven.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.

@@ -32,4 +32,46 @@ final class Tides {
         int ready = Math.addExact(now,coast.entry(to));
         return gates.containsKey(to) ? Math.addExact(ready,gates.get(to).delay(ready)) : ready;
     }
+
+    record Leg(int from,int to,int depart,int arrive) {
+        int elapsed() { return arrive-depart; }
+    }
+
+    record Route(int start,int end,List<Leg> legs) {
+        Route { legs = List.copyOf(legs); }
+    }
+
+    Optional<Route> route(int from,int goal,int start) {
+        coast.entry(from);
+        coast.entry(goal);
+        if (start<0 || start>1000000) throw new IllegalArgumentException("start");
+        int[] d = new int[coast.board.size], pred = new int[d.length];
+        Arrays.fill(d,Integer.MAX_VALUE);
+        d[from]=start;
+        var queue = new PriorityQueue<>(Coast.EARLY);
+        queue.add(new Coast.Visit(from,start));
+        while (!queue.isEmpty()) {
+            var v = queue.remove();
+            int p = v.tile();
+            if (d[p]!=v.time()) continue;
+            if (p==goal) {
+                var legs = new ArrayDeque<Leg>();
+                while (p!=from) {
+                    legs.addFirst(new Leg(pred[p],p,d[pred[p]],d[p]));
+                    p=pred[p];
+                }
+                return Optional.of(new Route(start,v.time(),List.copyOf(legs)));
+            }
+            for (int q : coast.board.neighbors(p)) {
+                if (coast.board.tile(q)=='#') continue;
+                int time = arrival(p,q,d[p]);
+                if (time<d[q]) {
+                    d[q]=time;
+                    pred[q]=p;
+                    queue.add(new Coast.Visit(q,time));
+                }
+            }
+        }
+        return Optional.empty();
+    }
 }

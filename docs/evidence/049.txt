@@ -1,0 +1,17 @@
+049  Compare waiting at a crossing with walking around it
+
+Expected behavior
+The same crossing favors a detour at zero and a direct trip at seven.
+
+Failure under test
+A static shortest walk can wait longer than the entire detour.
+
+Regression source
+tests/TideTest.java  check49()
+
+Test excerpt
+var t = new Tides(new Coast("C.?","..."),Map.of(1,new Tides.Window(10,8,1)));
+assert t.route(0,2,0).orElseThrow().end()==4;
+assert t.route(0,2,7).orElseThrow().end()==9;
+assert t.route(1,1,3).orElseThrow().legs().isEmpty();
+assert new Tides(new Coast("C#?"),Map.of()).route(0,2,0).isEmpty();

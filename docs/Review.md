@@ -96,3 +96,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 047 | [Model periodic crossings that stay open past tick zero](decisions/047.md) | [Evidence](evidence/047.txt) | [Verification](verification/047.txt) |
 | 048 | [Wait for an open arrival tick before crossing](decisions/048.md) | [Evidence](evidence/048.txt) | [Verification](verification/048.txt) |
+| 049 | [Compare waiting at a crossing with walking around it](decisions/049.md) | [Evidence](evidence/049.txt) | [Verification](verification/049.txt) |
