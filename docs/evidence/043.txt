@@ -1,0 +1,16 @@
+043  Compute home times against the direction of entry fees
+
+Expected behavior
+Compare each home estimate with a separate forward search from that tile.
+
+Failure under test
+Charging the neighboring tile in reverse gives the wrong reserve.
+
+Regression source
+tests/CoastTest.java  check43()
+
+Test excerpt
+var c = new Coast("C9?",".#2","31.");
+int[] back = c.homeTimes();
+assert back[1]==1;
+for (int p=0;p<c.board.size;p++) if (c.board.tile(p)!='#') assert back[p]==c.costs(p)[0];

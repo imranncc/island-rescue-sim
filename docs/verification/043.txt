@@ -1,0 +1,13 @@
+043  Compute home times against the direction of entry fees
+
+Result    PASS
+Check     CoastTest.check43
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+Compare each home estimate with a separate forward search from that tile.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.
