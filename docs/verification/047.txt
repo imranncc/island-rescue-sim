@@ -1,0 +1,13 @@
+047  Model periodic crossings that stay open past tick zero
+
+Result    PASS
+Check     TideTest.check47
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+Check the last open tick, first closed tick and invalid periods.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.

@@ -1,0 +1,16 @@
+047  Model periodic crossings that stay open past tick zero
+
+Expected behavior
+Check the last open tick, first closed tick and invalid periods.
+
+Failure under test
+A direct comparison with the end tick closes the wrapped part.
+
+Regression source
+tests/TideTest.java  check47()
+
+Test excerpt
+var w = new Tides.Window(6,5,2);
+assert w.delay(5)==0 && w.delay(6)==0 && w.delay(7)==4 && w.delay(4)==1;
+BoardTest.bad(() -> new Tides.Window(0,0,1));
+BoardTest.bad(() -> new Tides.Window(4,1,5));
