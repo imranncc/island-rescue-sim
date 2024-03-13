@@ -88,3 +88,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 043 | [Compute home times against the direction of entry fees](decisions/043.md) | [Evidence](evidence/043.txt) | [Verification](verification/043.txt) |
 | 044 | [Reconstruct a cheapest return with stable ties](decisions/044.md) | [Evidence](evidence/044.txt) | [Verification](verification/044.txt) |
 | 045 | [List individual rescues that can fit a round trip](decisions/045.md) | [Evidence](evidence/045.txt) | [Verification](verification/045.txt) |
+| 046 | [Cross-check weighted travel with repeated edge relaxation](decisions/046.md) | [Evidence](evidence/046.txt) | [Verification](verification/046.txt) |

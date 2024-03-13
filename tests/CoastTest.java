@@ -8,6 +8,7 @@ class CoastTest {
         check43();
         check44();
         check45();
+        check46();
     }
 
     static void check40() throws Exception {
@@ -48,5 +49,23 @@ class CoastTest {
         var c = new Coast("C9?#?","...##");
         assert c.roundTrips(7).isEmpty();
         assert c.roundTrips(Integer.MAX_VALUE).equals(List.of(new Coast.Reach(2,8)));
+    }
+
+    static void check46() throws Exception {
+        for (int id=0;id<81;id++) {
+            String row = "C";
+            for (int k=id, j=0;j<4;j++,k/=3) row += ".#7".charAt(k%3);
+            row += "?";
+            Coast c = new Coast(row.substring(0,3),row.substring(3));
+            int[][] d = new int[6][6];
+            for (int a=0;a<6;a++) for (int b=0;b<6;b++) {
+                boolean adjacent = Math.abs(a/3-b/3)+Math.abs(a%3-b%3)==1;
+                d[a][b] = a==b ? 0 : adjacent && row.charAt(b)!='#' ? (row.charAt(b)=='7'?7:1) : 999;
+            }
+            for (int k=0;k<6;k++) for (int a=0;a<6;a++) for (int b=0;b<6;b++)
+                d[a][b]=Math.min(d[a][b],d[a][k]+d[k][b]);
+            for (int a=0;a<6;a++) if (row.charAt(a)!='#') for (int b=0;b<6;b++)
+                assert c.costs(a)[b]==(d[a][b]==999?Integer.MAX_VALUE:d[a][b]);
+        }
     }
 }

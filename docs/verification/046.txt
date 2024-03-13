@@ -1,0 +1,13 @@
+046  Cross-check weighted travel with repeated edge relaxation
+
+Result    PASS
+Check     CoastTest.check46
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+Match every land origin and destination on 81 weighted two-row islands.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.
