@@ -1,0 +1,16 @@
+040  Represent walking time separately from map visibility
+
+Expected behavior
+Preserve a traveler beside slow land. Block water and zero time.
+
+Failure under test
+Treating a digit as water or replacing travelers changes the map.
+
+Regression source
+tests/CoastTest.java  check40()
+
+Test excerpt
+var c = new Coast("C9?","#..");
+assert c.entry(1)==9 && c.board.tile(2)=='?' && c.entry(0)==1;
+BoardTest.bad(() -> c.entry(3));
+BoardTest.bad(() -> new Coast("C0"));

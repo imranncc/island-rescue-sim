@@ -77,3 +77,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 037 | [Distinguish a balanced trip from the chosen tie order](decisions/037.md) | [Evidence](evidence/037.txt) | [Verification](verification/037.txt) |
 | 038 | [Bound receipt input before creating event objects](decisions/038.md) | [Evidence](evidence/038.txt) | [Verification](verification/038.txt) |
 | 039 | [Capture and check a complete trip through standard streams](decisions/039.md) | [Evidence](evidence/039.txt) | [Verification](verification/039.txt) |
+
+## Known shores and travel time
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 040 | [Represent walking time separately from map visibility](decisions/040.md) | [Evidence](evidence/040.txt) | [Verification](verification/040.txt) |

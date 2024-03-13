@@ -1,0 +1,13 @@
+040  Represent walking time separately from map visibility
+
+Result    PASS
+Check     CoastTest.check40
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+Preserve a traveler beside slow land. Block water and zero time.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.
