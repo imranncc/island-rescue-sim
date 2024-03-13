@@ -84,3 +84,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 040 | [Represent walking time separately from map visibility](decisions/040.md) | [Evidence](evidence/040.txt) | [Verification](verification/040.txt) |
 | 041 | [Charge the destination on each step of a walk](decisions/041.md) | [Evidence](evidence/041.txt) | [Verification](verification/041.txt) |
+| 042 | [Choose a longer walk when it reaches the traveler sooner](decisions/042.md) | [Evidence](evidence/042.txt) | [Verification](verification/042.txt) |

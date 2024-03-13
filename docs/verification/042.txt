@@ -1,0 +1,13 @@
+042  Choose a longer walk when it reaches the traveler sooner
+
+Result    PASS
+Check     CoastTest.check42
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+Reach the far side in four ticks via a detour and mark a cut-off pocket unreachable.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.

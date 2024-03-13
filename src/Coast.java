@@ -30,4 +30,29 @@ final class Coast {
         }
         return total;
     }
+
+    record Visit(int tile, int time) {}
+    static final Comparator<Visit> EARLY = Comparator.comparingInt(Visit::time).thenComparingInt(Visit::tile);
+
+    int[] costs(int origin) {
+        entry(origin);
+        int[] d = new int[board.size];
+        Arrays.fill(d,Integer.MAX_VALUE);
+        var queue = new PriorityQueue<>(EARLY);
+        d[origin]=0;
+        queue.add(new Visit(origin,0));
+        while (!queue.isEmpty()) {
+            var v = queue.remove();
+            if (v.time != d[v.tile]) continue;
+            for (int q : board.neighbors(v.tile)) {
+                if (cost[q]==0) continue;
+                int t = v.time + cost[q];
+                if (t < d[q]) {
+                    d[q]=t;
+                    queue.add(new Visit(q,t));
+                }
+            }
+        }
+        return d;
+    }
 }

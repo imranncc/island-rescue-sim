@@ -1,0 +1,15 @@
+042  Choose a longer walk when it reaches the traveler sooner
+
+Expected behavior
+Reach the far side in four ticks via a detour and mark a cut-off pocket unreachable.
+
+Failure under test
+A two-step shortcut can take ten ticks.
+
+Regression source
+tests/CoastTest.java  check42()
+
+Test excerpt
+var c = new Coast("C9?#?","...##");
+assert c.costs(0)[2]==4 && c.costs(0)[4]==Integer.MAX_VALUE;
+assert c.costs(1)[0]==1;
