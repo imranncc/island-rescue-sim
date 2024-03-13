@@ -7,6 +7,7 @@ class CoastTest {
         check42();
         check43();
         check44();
+        check45();
     }
 
     static void check40() throws Exception {
@@ -41,5 +42,11 @@ class CoastTest {
         assert new Coast("C#?").returnWalk(2).isEmpty();
         var c = new Coast("C9?","...");
         assert c.duration(c.returnWalk(2))==4;
+    }
+
+    static void check45() throws Exception {
+        var c = new Coast("C9?#?","...##");
+        assert c.roundTrips(7).isEmpty();
+        assert c.roundTrips(Integer.MAX_VALUE).equals(List.of(new Coast.Reach(2,8)));
     }
 }

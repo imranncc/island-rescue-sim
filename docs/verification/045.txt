@@ -1,0 +1,13 @@
+045  List individual rescues that can fit a round trip
+
+Result    PASS
+Check     CoastTest.check45
+Runtime   JDK 21 with Java 17 target
+Suite     28 test programs passed with assertions enabled
+
+Verified condition
+A budget of eight admits one detour. Even the largest limit excludes the pocket.
+
+Reproduce from the project root
+./check.sh
+Look for passed CoastTest.

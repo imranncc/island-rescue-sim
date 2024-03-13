@@ -74,4 +74,16 @@ final class Coast {
         }
         return List.copyOf(walk);
     }
+
+    record Reach(int tile, int minimum) {}
+
+    List<Reach> roundTrips(int limit) {
+        if (limit < 0) throw new IllegalArgumentException("limit");
+        int[] out = costs(board.camp), back = homeTimes();
+        var result = new ArrayList<Reach>();
+        for (int p=0;p<board.size;p++)
+            if (board.tile(p)=='?' && out[p]!=Integer.MAX_VALUE && out[p]+back[p]<=limit)
+                result.add(new Reach(p,out[p]+back[p]));
+        return List.copyOf(result);
+    }
 }

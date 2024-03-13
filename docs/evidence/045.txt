@@ -1,0 +1,15 @@
+045  List individual rescues that can fit a round trip
+
+Expected behavior
+A budget of eight admits one detour. Even the largest limit excludes the pocket.
+
+Failure under test
+Unreachable distance sentinels can overflow into affordable trips.
+
+Regression source
+tests/CoastTest.java  check45()
+
+Test excerpt
+var c = new Coast("C9?#?","...##");
+assert c.roundTrips(7).isEmpty();
+assert c.roundTrips(Integer.MAX_VALUE).equals(List.of(new Coast.Reach(2,8)));
