@@ -5,6 +5,7 @@ class TideTest {
         check47();
         check48();
         check49();
+        check50();
     }
 
     static void check47() throws Exception {
@@ -32,5 +33,13 @@ class TideTest {
         assert t.route(0,2,7).orElseThrow().end()==9;
         assert t.route(1,1,3).orElseThrow().legs().isEmpty();
         assert new Tides(new Coast("C#?"),Map.of()).route(0,2,0).isEmpty();
+    }
+
+    static void check50() throws Exception {
+        var t = new Tides(new Coast("C?"),Map.of(1,new Tides.Window(6,5,1)));
+        var r = t.route(0,1,0).orElseThrow();
+        t.verify(r,0,1);
+        assert t.waitTime(r)==4;
+        BoardTest.bad(() -> t.verify(new Tides.Route(0,1,List.of(new Tides.Leg(0,1,0,1))),0,1));
     }
 }

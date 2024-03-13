@@ -74,4 +74,21 @@ final class Tides {
         }
         return Optional.empty();
     }
+
+    int waitTime(Route route) {
+        int waits = 0;
+        for (Leg leg : route.legs) waits += leg.elapsed()-coast.entry(leg.to);
+        return waits;
+    }
+
+    void verify(Route route,int from,int to) {
+        int p=from, clock=route.start;
+        for (Leg leg : route.legs) {
+            if (leg.from!=p || leg.depart!=clock || arrival(p,leg.to,clock)!=leg.arrive)
+                throw new IllegalArgumentException("leg");
+            p=leg.to;
+            clock=leg.arrive;
+        }
+        if (p!=to || clock!=route.end) throw new IllegalArgumentException("end");
+    }
 }

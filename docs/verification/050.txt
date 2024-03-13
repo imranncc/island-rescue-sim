@@ -1,0 +1,13 @@
+050  Reconcile crossing waits with individual walking legs
+
+Result    PASS
+Check     TideTest.check50
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+Measure a four-tick wait and reject a shortcut through the closed interval.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.

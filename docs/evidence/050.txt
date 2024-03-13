@@ -1,0 +1,17 @@
+050  Reconcile crossing waits with individual walking legs
+
+Expected behavior
+Measure a four-tick wait and reject a shortcut through the closed interval.
+
+Failure under test
+A forged arrival can hide a missed crossing.
+
+Regression source
+tests/TideTest.java  check50()
+
+Test excerpt
+var t = new Tides(new Coast("C?"),Map.of(1,new Tides.Window(6,5,1)));
+var r = t.route(0,1,0).orElseThrow();
+t.verify(r,0,1);
+assert t.waitTime(r)==4;
+BoardTest.bad(() -> t.verify(new Tides.Route(0,1,List.of(new Tides.Leg(0,1,0,1))),0,1));
