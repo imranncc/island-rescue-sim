@@ -95,3 +95,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 047 | [Model periodic crossings that stay open past tick zero](decisions/047.md) | [Evidence](evidence/047.txt) | [Verification](verification/047.txt) |
+| 048 | [Wait for an open arrival tick before crossing](decisions/048.md) | [Evidence](evidence/048.txt) | [Verification](verification/048.txt) |

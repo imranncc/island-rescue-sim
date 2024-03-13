@@ -1,0 +1,21 @@
+048  Wait for an open arrival tick before crossing
+
+Expected behavior
+A three-tick walk reaches the gate at five. Camp and water cannot host gates.
+
+Failure under test
+Checking the departure clock can admit a closed arrival.
+
+Regression source
+tests/TideTest.java  check48()
+
+Test excerpt
+var c = new Coast("C3#");
+var w = new Tides.Window(6,5,1);
+var map = new HashMap<Integer,Tides.Window>();
+map.put(1,w);
+var t = new Tides(c,map);
+map.clear();
+assert t.arrival(0,1,0)==5 && t.arrival(0,1,3)==11;
+BoardTest.bad(() -> new Tides(c,Map.of(0,w)));
+BoardTest.bad(() -> new Tides(c,Map.of(2,w)));

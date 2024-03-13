@@ -1,0 +1,13 @@
+048  Wait for an open arrival tick before crossing
+
+Result    PASS
+Check     TideTest.check48
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+A three-tick walk reaches the gate at five. Camp and water cannot host gates.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.
