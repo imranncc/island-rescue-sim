@@ -1,0 +1,13 @@
+051  Reserve a timed return after helping a traveler
+
+Result    PASS
+Check     TideTest.check51
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+Require seven ticks for a round trip that looks affordable in five.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.

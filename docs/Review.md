@@ -98,3 +98,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 048 | [Wait for an open arrival tick before crossing](decisions/048.md) | [Evidence](evidence/048.txt) | [Verification](verification/048.txt) |
 | 049 | [Compare waiting at a crossing with walking around it](decisions/049.md) | [Evidence](evidence/049.txt) | [Verification](verification/049.txt) |
 | 050 | [Reconcile crossing waits with individual walking legs](decisions/050.md) | [Evidence](evidence/050.txt) | [Verification](verification/050.txt) |
+| 051 | [Reserve a timed return after helping a traveler](decisions/051.md) | [Evidence](evidence/051.txt) | [Verification](verification/051.txt) |

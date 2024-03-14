@@ -1,0 +1,15 @@
+051  Reserve a timed return after helping a traveler
+
+Expected behavior
+Require seven ticks for a round trip that looks affordable in five.
+
+Failure under test
+Service can move the return into a closed interval.
+
+Regression source
+tests/TideTest.java  check51()
+
+Test excerpt
+var t = new Tides(new Coast("C.?"),Map.of(1,new Tides.Window(5,1,1)));
+assert t.visit(2,0,1,6).isEmpty();
+assert t.visit(2,0,1,7).orElseThrow().home().end()==7;

@@ -91,4 +91,16 @@ final class Tides {
         }
         if (p!=to || clock!=route.end) throw new IllegalArgumentException("end");
     }
+
+    record Excursion(Route out,Route home) {}
+
+    Optional<Excursion> visit(int tile,int start,int service,int deadline) {
+        if (service<0 || service>100 || deadline<start || deadline>100000)
+            throw new IllegalArgumentException("trip clock");
+        int camp = coast.board.camp;
+        var out = route(camp,tile,start);
+        if (out.isEmpty() || out.get().end+service>deadline) return Optional.empty();
+        return route(tile,camp,out.get().end+service).filter(r -> r.end<=deadline)
+                .map(home -> new Excursion(out.get(),home));
+    }
 }
