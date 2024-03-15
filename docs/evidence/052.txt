@@ -1,0 +1,18 @@
+052  Find the last departure that still meets the deadline
+
+Expected behavior
+Compare latest departures with a full scan of 31 deadlines.
+
+Failure under test
+An off-by-one mistake can lose the last open crossing.
+
+Regression source
+tests/TideTest.java  check52()
+
+Test excerpt
+var t = new Tides(new Coast("C2?"),Map.of(1,new Tides.Window(7,6,2)));
+for (int end=0;end<=30;end++) {
+    int last=-1;
+    for (int i=0;i<=end;i++) if (t.visit(2,i,2,end).isPresent()) last=i;
+    assert t.latest(2,2,end).orElse(-1)==last;
+}

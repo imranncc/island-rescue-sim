@@ -7,6 +7,7 @@ class TideTest {
         check49();
         check50();
         check51();
+        check52();
     }
 
     static void check47() throws Exception {
@@ -48,5 +49,14 @@ class TideTest {
         var t = new Tides(new Coast("C.?"),Map.of(1,new Tides.Window(5,1,1)));
         assert t.visit(2,0,1,6).isEmpty();
         assert t.visit(2,0,1,7).orElseThrow().home().end()==7;
+    }
+
+    static void check52() throws Exception {
+        var t = new Tides(new Coast("C2?"),Map.of(1,new Tides.Window(7,6,2)));
+        for (int end=0;end<=30;end++) {
+            int last=-1;
+            for (int i=0;i<=end;i++) if (t.visit(2,i,2,end).isPresent()) last=i;
+            assert t.latest(2,2,end).orElse(-1)==last;
+        }
     }
 }

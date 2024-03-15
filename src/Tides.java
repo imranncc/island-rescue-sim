@@ -103,4 +103,15 @@ final class Tides {
         return route(tile,camp,out.get().end+service).filter(r -> r.end<=deadline)
                 .map(home -> new Excursion(out.get(),home));
     }
+
+    OptionalInt latest(int tile,int service,int deadline) {
+        if (deadline<0 || deadline>100000) throw new IllegalArgumentException("deadline");
+        int low = -1, high = deadline+1;
+        while (high-low>1) {
+            int mid = (low+high)/2;
+            if (visit(tile,mid,service,deadline).isPresent()) low=mid;
+            else high=mid;
+        }
+        return low<0 ? OptionalInt.empty() : OptionalInt.of(low);
+    }
 }

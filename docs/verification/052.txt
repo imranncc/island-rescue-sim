@@ -1,0 +1,13 @@
+052  Find the last departure that still meets the deadline
+
+Result    PASS
+Check     TideTest.check52
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+Compare latest departures with a full scan of 31 deadlines.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.
