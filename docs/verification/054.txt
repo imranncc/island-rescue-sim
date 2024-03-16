@@ -1,0 +1,13 @@
+054  Match each marked tile to one fictional household
+
+Result    PASS
+Check     PartyTest.check54
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Reject duplicates, missing records and a camp pickup. Keep an oversized party visible.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.

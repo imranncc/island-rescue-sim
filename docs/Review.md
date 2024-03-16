@@ -101,3 +101,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 051 | [Reserve a timed return after helping a traveler](decisions/051.md) | [Evidence](evidence/051.txt) | [Verification](verification/051.txt) |
 | 052 | [Find the last departure that still meets the deadline](decisions/052.md) | [Evidence](evidence/052.txt) | [Verification](verification/052.txt) |
 | 053 | [Check tide routing against a tick-by-tick island model](decisions/053.md) | [Evidence](evidence/053.txt) | [Verification](verification/053.txt) |
+
+## Household returns
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 054 | [Match each marked tile to one fictional household](decisions/054.md) | [Evidence](evidence/054.txt) | [Verification](verification/054.txt) |
