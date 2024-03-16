@@ -8,6 +8,7 @@ class TideTest {
         check50();
         check51();
         check52();
+        check53();
     }
 
     static void check47() throws Exception {
@@ -58,5 +59,25 @@ class TideTest {
             for (int i=0;i<=end;i++) if (t.visit(2,i,2,end).isPresent()) last=i;
             assert t.latest(2,2,end).orElse(-1)==last;
         }
+    }
+
+    static void check53() throws Exception {
+        for (int period=1;period<=8;period++) for (int start=0;start<period;start++)
+            for (int len=1;len<=period;len++) for (int depart=0;depart<12;depart++) {
+                var t = new Tides(new Coast("C.?","..."),Map.of(1,new Tides.Window(period,start,len)));
+                int reachable = 1, now = depart;
+                while ((reachable & 4)==0 && now < depart+10) {
+                    now++;
+                    int next = reachable;
+                    for (int i=0;i<6;i++) if ((reachable & (1<<i))!=0)
+                        for (int j=0;j<6;j++) if (Math.abs(i%3-j%3)+Math.abs(i/3-j/3)==1) {
+                            boolean open = j!=1;
+                            for (int k=0;k<len;k++) if ((start+k)%period==now%period) open=true;
+                            if (open) next |= 1<<j;
+                        }
+                    reachable=next;
+                }
+                assert t.route(0,2,depart).orElseThrow().end()==now;
+            }
     }
 }

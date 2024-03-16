@@ -1,0 +1,13 @@
+053  Check tide routing against a tick-by-tick island model
+
+Result    PASS
+Check     TideTest.check53
+Runtime   JDK 21 with Java 17 target
+Suite     29 test programs passed with assertions enabled
+
+Verified condition
+Match earliest arrivals for every window through period eight and twelve departure times.
+
+Reproduce from the project root
+./check.sh
+Look for passed TideTest.
