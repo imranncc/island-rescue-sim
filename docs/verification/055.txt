@@ -1,0 +1,13 @@
+055  Explain why a household cannot return on its own
+
+Result    PASS
+Check     PartyTest.check55
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Distinguish all four reasons on one coast.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.

@@ -29,4 +29,16 @@ final class Relief {
         this.seats=seats;
         this.closing=closing;
     }
+
+    enum Status { ELIGIBLE, TOO_LARGE, CUT_OFF, TOO_LATE }
+
+    Status status(int index,int now) {
+        Party p=parties.get(index);
+        if (now<0 || now>closing) throw new IllegalArgumentException("clock");
+        if (p.people>seats) return Status.TOO_LARGE;
+        if (tides.coast.homeTimes()[p.tile]==Integer.MAX_VALUE) return Status.CUT_OFF;
+        int deadline=Math.min(p.due,closing);
+        if (now>deadline || tides.visit(p.tile,now,p.help,deadline).isEmpty()) return Status.TOO_LATE;
+        return Status.ELIGIBLE;
+    }
 }

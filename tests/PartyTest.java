@@ -3,6 +3,7 @@ import java.util.*;
 class PartyTest {
     public static void main(String[] args) throws Exception {
         check54();
+        check55();
     }
 
     static void check54() throws Exception {
@@ -12,5 +13,13 @@ class PartyTest {
         BoardTest.bad(() -> new Relief(t,List.of(a,a),2,10));
         BoardTest.bad(() -> new Relief(t,List.of(),2,10));
         BoardTest.bad(() -> new Relief(t,List.of(new Relief.Party(0,1,0,4)),2,10));
+    }
+
+    static void check55() throws Exception {
+        var r = new Relief(new Tides(new Coast("C???#?"),Map.of()),List.of(
+                new Relief.Party(1,1,0,2),new Relief.Party(2,3,0,8),
+                new Relief.Party(3,1,2,7),new Relief.Party(5,1,0,9)),2,9);
+        assert r.status(0,0)==Relief.Status.ELIGIBLE && r.status(1,0)==Relief.Status.TOO_LARGE;
+        assert r.status(2,0)==Relief.Status.TOO_LATE && r.status(3,0)==Relief.Status.CUT_OFF;
     }
 }

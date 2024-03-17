@@ -107,3 +107,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 054 | [Match each marked tile to one fictional household](decisions/054.md) | [Evidence](evidence/054.txt) | [Verification](verification/054.txt) |
+| 055 | [Explain why a household cannot return on its own](decisions/055.md) | [Evidence](evidence/055.txt) | [Verification](verification/055.txt) |

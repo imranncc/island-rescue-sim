@@ -1,0 +1,17 @@
+055  Explain why a household cannot return on its own
+
+Expected behavior
+Distinguish all four reasons on one coast.
+
+Failure under test
+An unreachable party might be reported as a mere timing problem.
+
+Regression source
+tests/PartyTest.java  check55()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C???#?"),Map.of()),List.of(
+        new Relief.Party(1,1,0,2),new Relief.Party(2,3,0,8),
+        new Relief.Party(3,1,2,7),new Relief.Party(5,1,0,9)),2,9);
+assert r.status(0,0)==Relief.Status.ELIGIBLE && r.status(1,0)==Relief.Status.TOO_LARGE;
+assert r.status(2,0)==Relief.Status.TOO_LATE && r.status(3,0)==Relief.Status.CUT_OFF;
