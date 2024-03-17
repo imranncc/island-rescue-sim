@@ -84,4 +84,17 @@ final class Planner {
         }
         return List.copyOf(result);
     }
+
+    List<Integer> unavoidable() {
+        var rows=table();
+        int max=-1, common=0;
+        for (int mask=0;mask<states;mask++) if (rows.get(mask).isPresent()) {
+            int count=people(mask);
+            if (count>max) { max=count; common=mask; }
+            else if (count==max) common &= mask;
+        }
+        List<Integer> ids=new ArrayList<>();
+        for (int i=0;i<world.parties.size();i++) if ((common & 1<<i)!=0) ids.add(i);
+        return List.copyOf(ids);
+    }
 }

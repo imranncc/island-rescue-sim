@@ -123,3 +123,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 063 | [Keep the earliest return for each rescued subset](decisions/063.md) | [Evidence](evidence/063.txt) | [Verification](verification/063.txt) |
 | 064 | [Maximize people home and break ties by completion time](decisions/064.md) | [Evidence](evidence/064.txt) | [Verification](verification/064.txt) |
 | 065 | [Show the earliest finish for each improvement in rescues](decisions/065.md) | [Evidence](evidence/065.txt) | [Verification](verification/065.txt) |
+| 066 | [Separate shared pickups from equally good alternatives](decisions/066.md) | [Evidence](evidence/066.txt) | [Verification](verification/066.txt) |

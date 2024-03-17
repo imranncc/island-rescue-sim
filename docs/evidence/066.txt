@@ -1,0 +1,16 @@
+066  Separate shared pickups from equally good alternatives
+
+Expected behavior
+Find no required party on a symmetric fork until both can return.
+
+Failure under test
+One selected plan can hide a choice between equal outcomes.
+
+Regression source
+tests/PlannerTest.java  check66()
+
+Test excerpt
+var t = new Tides(new Coast("?C?"),Map.of());
+var roster=List.of(new Relief.Party(0,1,0,4),new Relief.Party(2,1,0,4));
+assert new Planner(new Relief(t,roster,1,2)).unavoidable().isEmpty();
+assert new Planner(new Relief(t,roster,1,4)).unavoidable().equals(List.of(0,1));

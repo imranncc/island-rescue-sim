@@ -7,6 +7,7 @@ class PlannerTest {
         check63();
         check64();
         check65();
+        check66();
     }
 
     static void check61() throws Exception {
@@ -46,5 +47,12 @@ class PlannerTest {
         var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
                 new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6));
         assert p.frontier().stream().map(Relief.Plan::end).toList().equals(List.of(0,2,6));
+    }
+
+    static void check66() throws Exception {
+        var t = new Tides(new Coast("?C?"),Map.of());
+        var roster=List.of(new Relief.Party(0,1,0,4),new Relief.Party(2,1,0,4));
+        assert new Planner(new Relief(t,roster,1,2)).unavoidable().isEmpty();
+        assert new Planner(new Relief(t,roster,1,4)).unavoidable().equals(List.of(0,1));
     }
 }
