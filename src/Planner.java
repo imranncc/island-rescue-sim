@@ -46,4 +46,23 @@ final class Planner {
         }
         return best;
     }
+
+    List<Optional<Relief.Plan>> table() {
+        List<Optional<Relief.Plan>> rows=new ArrayList<>(Collections.nCopies(states,Optional.empty()));
+        rows.set(0,Optional.of(new Relief.Plan(List.of())));
+        for (int used=0;used<states;used++) {
+            if (rows.get(used).isEmpty()) continue;
+            var base=rows.get(used).get();
+            for (int load : loads(used)) {
+                var next=fastest(load,base.end());
+                if (next.isEmpty()) continue;
+                int combined=used|load;
+                if (rows.get(combined).isPresent() && rows.get(combined).get().end()<=next.get().end()) continue;
+                var runs=new ArrayList<>(base.trips());
+                runs.add(next.get());
+                rows.set(combined,Optional.of(new Relief.Plan(runs)));
+            }
+        }
+        return List.copyOf(rows);
+    }
 }

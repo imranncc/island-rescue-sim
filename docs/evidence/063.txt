@@ -1,0 +1,17 @@
+063  Keep the earliest return for each rescued subset
+
+Expected behavior
+Recover the only feasible two-trip order for a tight first deadline.
+
+Failure under test
+Retaining just one global earliest plan loses distinct households.
+
+Regression source
+tests/PlannerTest.java  check63()
+
+Test excerpt
+var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,4)),1,6));
+var rows=p.table();
+assert rows.get(3).orElseThrow().orders().equals(List.of(List.of(1),List.of(0)));
+assert rows.get(3).get().end()==6;

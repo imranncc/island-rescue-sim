@@ -1,0 +1,13 @@
+063  Keep the earliest return for each rescued subset
+
+Result    PASS
+Check     PlannerTest.check63
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Recover the only feasible two-trip order for a tight first deadline.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.

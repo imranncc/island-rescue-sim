@@ -4,6 +4,7 @@ class PlannerTest {
     public static void main(String[] args) throws Exception {
         check61();
         check62();
+        check63();
     }
 
     static void check61() throws Exception {
@@ -19,5 +20,13 @@ class PlannerTest {
         assert p.world.outing(0,List.of(0,1)).isEmpty();
         assert p.fastest(3,0).orElseThrow().stops().get(0).id()==1;
         assert p.fastest(3,1).isEmpty();
+    }
+
+    static void check63() throws Exception {
+        var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,4)),1,6));
+        var rows=p.table();
+        assert rows.get(3).orElseThrow().orders().equals(List.of(List.of(1),List.of(0)));
+        assert rows.get(3).get().end()==6;
     }
 }
