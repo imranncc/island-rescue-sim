@@ -109,3 +109,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 054 | [Match each marked tile to one fictional household](decisions/054.md) | [Evidence](evidence/054.txt) | [Verification](verification/054.txt) |
 | 055 | [Explain why a household cannot return on its own](decisions/055.md) | [Evidence](evidence/055.txt) | [Verification](verification/055.txt) |
 | 056 | [Pick up several households without splitting a group](decisions/056.md) | [Evidence](evidence/056.txt) | [Verification](verification/056.txt) |
+| 057 | [Carry elapsed time across multiple returns to camp](decisions/057.md) | [Evidence](evidence/057.txt) | [Verification](verification/057.txt) |

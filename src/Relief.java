@@ -70,4 +70,27 @@ final class Relief {
         if (back.isEmpty() || back.get().end()>deadline) return Optional.empty();
         return Optional.of(new Run(start,stops,back.get(),total));
     }
+
+    record Plan(List<Run> trips) {
+        Plan { trips=List.copyOf(trips); }
+        int end() { return trips.isEmpty()?0:trips.get(trips.size()-1).end(); }
+        int safe() { return trips.stream().mapToInt(Run::people).sum(); }
+        List<List<Integer>> orders() {
+            return trips.stream().map(r -> r.stops.stream().map(Stop::id).toList()).toList();
+        }
+    }
+
+    Optional<Plan> play(List<List<Integer>> orders) {
+        int now=0;
+        var runs=new ArrayList<Run>();
+        var used=new HashSet<Integer>();
+        for (var order : orders) {
+            for (int id : order) if (!used.add(id)) throw new IllegalArgumentException("repeat");
+            var next=outing(now,order);
+            if (next.isEmpty()) return Optional.empty();
+            runs.add(next.get());
+            now=next.get().end();
+        }
+        return Optional.of(new Plan(runs));
+    }
 }

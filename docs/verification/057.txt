@@ -1,0 +1,13 @@
+057  Carry elapsed time across multiple returns to camp
+
+Result    PASS
+Check     PartyTest.check57
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Two single-seat returns finish at six and fail at five. Reject a repeated household.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.

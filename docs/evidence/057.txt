@@ -1,0 +1,18 @@
+057  Carry elapsed time across multiple returns to camp
+
+Expected behavior
+Two single-seat returns finish at six and fail at five. Reject a repeated household.
+
+Failure under test
+A second trip can spend the first trip’s time again.
+
+Regression source
+tests/PartyTest.java  check57()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6);
+var orders=List.of(List.of(0),List.of(1));
+assert r.play(orders).orElseThrow().end()==6;
+assert new Relief(r.tides,r.parties,1,5).play(orders).isEmpty();
+BoardTest.bad(() -> r.play(List.of(List.of(0),List.of(0))));
