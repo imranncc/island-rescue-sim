@@ -1,0 +1,13 @@
+070  Extend one pickup time without moving its deadline
+
+Result    PASS
+Check     RecoveryTest.check70
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+A one-tick delay loses an exact fit. Reject an overflowing service duration.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.

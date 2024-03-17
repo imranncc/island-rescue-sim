@@ -34,4 +34,12 @@ final class Recovery {
         closed.forEach(gates::remove);
         return new Relief(new Tides(new Coast(rows),gates),r.parties,r.seats,r.closing);
     }
+
+    static Relief delay(Relief r,int id,int ticks) {
+        if (id<0 || id>=r.parties.size() || ticks<0 || ticks>100) throw new IllegalArgumentException("delay");
+        var roster=new ArrayList<>(r.parties);
+        var p=roster.get(id);
+        roster.set(id,new Relief.Party(p.tile(),p.people(),p.help()+ticks,p.due()));
+        return new Relief(r.tides,roster,r.seats,r.closing);
+    }
 }

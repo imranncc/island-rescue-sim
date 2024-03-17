@@ -1,0 +1,15 @@
+070  Extend one pickup time without moving its deadline
+
+Expected behavior
+A one-tick delay loses an exact fit. Reject an overflowing service duration.
+
+Failure under test
+Moving the deadline too would conceal late returns.
+
+Regression source
+tests/RecoveryTest.java  check70()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C?"),Map.of()),List.of(new Relief.Party(1,2,0,2)),2,6);
+assert r.pack().safe()==2 && Recovery.delay(r,0,1).pack().safe()==0;
+BoardTest.bad(() -> Recovery.delay(Recovery.delay(r,0,5),0,100));

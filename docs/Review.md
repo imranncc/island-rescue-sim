@@ -132,3 +132,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 068 | [Shift crossing windows without changing the original coast](decisions/068.md) | [Evidence](evidence/068.txt) | [Verification](verification/068.txt) |
 | 069 | [Close transit tiles while preserving the passenger roster](decisions/069.md) | [Evidence](evidence/069.txt) | [Verification](verification/069.txt) |
+| 070 | [Extend one pickup time without moving its deadline](decisions/070.md) | [Evidence](evidence/070.txt) | [Verification](verification/070.txt) |
