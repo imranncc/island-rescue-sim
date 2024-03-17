@@ -1,0 +1,13 @@
+059  Compare three rules for single-household outings
+
+Result    PASS
+Check     PartyTest.check59
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+On a four-tick coast the quickest return saves one while the other rules save three.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.

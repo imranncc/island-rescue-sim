@@ -118,4 +118,35 @@ final class Relief {
             clock=trip.end();
         }
     }
+
+    enum Order { FIRST_HOME, DUE, LARGEST }
+
+    Plan singles(Order rule) {
+        var done = new HashSet<Integer>();
+        var runs = new ArrayList<Run>();
+        int now=0;
+        while (true) {
+            Run best=null;
+            int rank=Integer.MAX_VALUE;
+            for (int id=0;id<parties.size();id++) {
+                if (done.contains(id)) continue;
+                var one=outing(now,List.of(id));
+                if (one.isEmpty()) continue;
+                int score=switch (rule) {
+                    case FIRST_HOME -> one.get().end();
+                    case DUE -> parties.get(id).due;
+                    case LARGEST -> -one.get().people;
+                };
+                if (score<rank || score==rank && one.get().end()<best.end()) {
+                    best=one.get();
+                    rank=score;
+                }
+            }
+            if (best==null) break;
+            done.add(best.stops.get(0).id);
+            runs.add(best);
+            now=best.end();
+        }
+        return new Plan(runs);
+    }
 }

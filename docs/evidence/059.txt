@@ -1,0 +1,17 @@
+059  Compare three rules for single-household outings
+
+Expected behavior
+On a four-tick coast the quickest return saves one while the other rules save three.
+
+Failure under test
+Always returning soonest can leave the larger party behind.
+
+Regression source
+tests/PartyTest.java  check59()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,3,0,4)),3,4);
+assert r.singles(Relief.Order.FIRST_HOME).safe()==1;
+assert r.singles(Relief.Order.DUE).safe()==3 && r.singles(Relief.Order.LARGEST).safe()==3;
+for (var rule : Relief.Order.values()) r.audit(r.singles(rule));

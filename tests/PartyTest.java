@@ -7,6 +7,7 @@ class PartyTest {
         check56();
         check57();
         check58();
+        check59();
     }
 
     static void check54() throws Exception {
@@ -54,5 +55,13 @@ class PartyTest {
         BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(run,run))));
         var changed = new Relief.Run(0,List.of(new Relief.Stop(0,run.stops().get(0).path(),0)),run.back(),2);
         BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(changed))));
+    }
+
+    static void check59() throws Exception {
+        var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,6),new Relief.Party(2,3,0,4)),3,4);
+        assert r.singles(Relief.Order.FIRST_HOME).safe()==1;
+        assert r.singles(Relief.Order.DUE).safe()==3 && r.singles(Relief.Order.LARGEST).safe()==3;
+        for (var rule : Relief.Order.values()) r.audit(r.singles(rule));
     }
 }
