@@ -42,4 +42,17 @@ final class Recovery {
         roster.set(id,new Relief.Party(p.tile(),p.people(),p.help()+ticks,p.due()));
         return new Relief(r.tides,roster,r.seats,r.closing);
     }
+
+    record Checkpoint(int completed,int people,int clock,List<Integer> waiting) {}
+
+    static Checkpoint checkpoint(Relief r,Relief.Plan plan,int count) {
+        if (count<0 || count>plan.trips().size()) throw new IllegalArgumentException("checkpoint");
+        var prefix=new Relief.Plan(plan.trips().subList(0,count));
+        r.audit(prefix);
+        Set<Integer> done=new HashSet<>();
+        prefix.orders().forEach(done::addAll);
+        List<Integer> waiting=new ArrayList<>();
+        for (int i=0;i<r.parties.size();i++) if (!done.contains(i)) waiting.add(i);
+        return new Checkpoint(count,prefix.safe(),prefix.end(),List.copyOf(waiting));
+    }
 }

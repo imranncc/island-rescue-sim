@@ -1,0 +1,16 @@
+071  Checkpoint only completed returns at camp
+
+Expected behavior
+After one return keep a single credit, two elapsed ticks and the remaining ID.
+
+Failure under test
+Copying the final totals into an earlier checkpoint double-counts later pickups.
+
+Regression source
+tests/RecoveryTest.java  check71()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,8),new Relief.Party(2,1,0,8)),1,8);
+assert Recovery.checkpoint(r,r.pack(),1).equals(new Recovery.Checkpoint(1,1,2,List.of(1)));
+BoardTest.bad(() -> Recovery.checkpoint(r,r.pack(),3));

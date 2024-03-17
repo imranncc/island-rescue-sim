@@ -1,0 +1,13 @@
+071  Checkpoint only completed returns at camp
+
+Result    PASS
+Check     RecoveryTest.check71
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+After one return keep a single credit, two elapsed ticks and the remaining ID.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.
