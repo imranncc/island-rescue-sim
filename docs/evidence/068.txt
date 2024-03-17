@@ -1,0 +1,16 @@
+068  Shift crossing windows without changing the original coast
+
+Expected behavior
+Shift by minus one and a whole period. Confirm the original remains playable.
+
+Failure under test
+A negative shift can create an invalid opening time.
+
+Regression source
+tests/RecoveryTest.java  check68()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C?"),Map.of(1,new Tides.Window(5,1,1))),
+        List.of(new Relief.Party(1,1,0,2)),1,2);
+assert Recovery.shift(r,-1).pack().safe()==0;
+assert Recovery.shift(r,5).pack().equals(r.pack()) && r.pack().safe()==1;

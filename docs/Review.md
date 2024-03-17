@@ -125,3 +125,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 065 | [Show the earliest finish for each improvement in rescues](decisions/065.md) | [Evidence](evidence/065.txt) | [Verification](verification/065.txt) |
 | 066 | [Separate shared pickups from equally good alternatives](decisions/066.md) | [Evidence](evidence/066.txt) | [Verification](verification/066.txt) |
 | 067 | [Cross-check the subset search by enumerating trip boundaries](decisions/067.md) | [Evidence](evidence/067.txt) | [Verification](verification/067.txt) |
+
+## Disruption and recovery
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 068 | [Shift crossing windows without changing the original coast](decisions/068.md) | [Evidence](evidence/068.txt) | [Verification](verification/068.txt) |

@@ -1,0 +1,13 @@
+068  Shift crossing windows without changing the original coast
+
+Result    PASS
+Check     RecoveryTest.check68
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+Shift by minus one and a whole period. Confirm the original remains playable.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.
