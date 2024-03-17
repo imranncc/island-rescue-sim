@@ -1,0 +1,13 @@
+067  Cross-check the subset search by enumerating trip boundaries
+
+Result    PASS
+Check     PlannerTest.check67
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Match people and completion time for 48 combinations of capacity and closing tick.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.

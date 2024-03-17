@@ -8,6 +8,7 @@ class PlannerTest {
         check64();
         check65();
         check66();
+        check67();
     }
 
     static void check61() throws Exception {
@@ -54,5 +55,32 @@ class PlannerTest {
         var roster=List.of(new Relief.Party(0,1,0,4),new Relief.Party(2,1,0,4));
         assert new Planner(new Relief(t,roster,1,2)).unavoidable().isEmpty();
         assert new Planner(new Relief(t,roster,1,4)).unavoidable().equals(List.of(0,1));
+    }
+
+    static void check67() throws Exception {
+        for (int seats=1;seats<=4;seats++) for (int close=1;close<=12;close++) {
+            var r = new Relief(new Tides(new Coast("?C??"),Map.of(2,new Tides.Window(4,1,2))),List.of(
+                    new Relief.Party(0,1,0,4),new Relief.Party(2,2,1,10),new Relief.Party(3,1,0,9)),seats,close);
+            int best=0, earliest=0;
+            for (int a=0;a<3;a++) for (int b=0;b<3;b++) if (a!=b)
+                for (int size=1;size<=3;size++) for (int cuts=0;cuts<(1<<(size-1));cuts++) {
+                    var order=List.of(a,b,3-a-b);
+                    var trips=new ArrayList<List<Integer>>();
+                    for (int j=0;j<size;j++) {
+                        if (j==0 || (cuts & 1<<(j-1))!=0) trips.add(new ArrayList<>());
+                        trips.get(trips.size()-1).add(order.get(j));
+                    }
+                    var possible=r.play(trips);
+                    if (possible.isEmpty()) continue;
+                    var plan=possible.get();
+                    if (plan.safe()>best || plan.safe()==best && plan.end()<earliest) {
+                        best=plan.safe();
+                        earliest=plan.end();
+                    }
+                }
+            var result=new Planner(r).best();
+            assert result.safe()==best && result.end()==earliest;
+            r.audit(result);
+        }
     }
 }
