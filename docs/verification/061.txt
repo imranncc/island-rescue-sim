@@ -1,0 +1,13 @@
+061  Enumerate feasible household loads without duplicate pickups
+
+Result    PASS
+Check     PlannerTest.check61
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Keep only fitting loads and reject masks outside the roster.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.

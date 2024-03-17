@@ -1,0 +1,16 @@
+061  Enumerate feasible household loads without duplicate pickups
+
+Expected behavior
+Keep only fitting loads and reject masks outside the roster.
+
+Failure under test
+Counting households instead of people overfills the seats.
+
+Regression source
+tests/PlannerTest.java  check61()
+
+Test excerpt
+var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,2,0,7),new Relief.Party(2,1,0,7)),2,7));
+assert p.loads(0).equals(List.of(1,2)) && p.loads(1).equals(List.of(2));
+BoardTest.bad(() -> p.loads(4));
