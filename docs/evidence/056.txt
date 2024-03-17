@@ -1,0 +1,19 @@
+056  Pick up several households without splitting a group
+
+Expected behavior
+Carry three people in six ticks. Reject a missed early deadline and duplicate pickup.
+
+Failure under test
+Checking arrival at pickup can leave the first household late at camp.
+
+Regression source
+tests/PartyTest.java  check56()
+
+Test excerpt
+var t = new Tides(new Coast("C??"),Map.of());
+var b = new Relief.Party(2,2,1,8);
+var r = new Relief(t,List.of(new Relief.Party(1,1,1,6),b),3,10);
+assert r.outing(0,List.of(0,1)).orElseThrow().end()==6;
+assert r.outing(1,List.of(0,1)).isEmpty();
+BoardTest.bad(() -> r.outing(0,List.of(0,0)));
+assert new Relief(t,r.parties,2,10).outing(0,List.of(0,1)).isEmpty();

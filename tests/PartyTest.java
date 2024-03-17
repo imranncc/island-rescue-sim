@@ -4,6 +4,7 @@ class PartyTest {
     public static void main(String[] args) throws Exception {
         check54();
         check55();
+        check56();
     }
 
     static void check54() throws Exception {
@@ -21,5 +22,15 @@ class PartyTest {
                 new Relief.Party(3,1,2,7),new Relief.Party(5,1,0,9)),2,9);
         assert r.status(0,0)==Relief.Status.ELIGIBLE && r.status(1,0)==Relief.Status.TOO_LARGE;
         assert r.status(2,0)==Relief.Status.TOO_LATE && r.status(3,0)==Relief.Status.CUT_OFF;
+    }
+
+    static void check56() throws Exception {
+        var t = new Tides(new Coast("C??"),Map.of());
+        var b = new Relief.Party(2,2,1,8);
+        var r = new Relief(t,List.of(new Relief.Party(1,1,1,6),b),3,10);
+        assert r.outing(0,List.of(0,1)).orElseThrow().end()==6;
+        assert r.outing(1,List.of(0,1)).isEmpty();
+        BoardTest.bad(() -> r.outing(0,List.of(0,0)));
+        assert new Relief(t,r.parties,2,10).outing(0,List.of(0,1)).isEmpty();
     }
 }

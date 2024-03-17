@@ -1,0 +1,13 @@
+056  Pick up several households without splitting a group
+
+Result    PASS
+Check     PartyTest.check56
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Carry three people in six ticks. Reject a missed early deadline and duplicate pickup.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.

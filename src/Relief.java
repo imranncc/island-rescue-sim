@@ -41,4 +41,33 @@ final class Relief {
         if (now>deadline || tides.visit(p.tile,now,p.help,deadline).isEmpty()) return Status.TOO_LATE;
         return Status.ELIGIBLE;
     }
+
+    record Stop(int id,Tides.Route path,int ready) {}
+    record Run(int start,List<Stop> stops,Tides.Route back,int people) {
+        Run { stops=List.copyOf(stops); }
+        int end() { return back.end(); }
+    }
+
+    Optional<Run> outing(int start,List<Integer> order) {
+        if (order.isEmpty() || start<0 || start>closing) throw new IllegalArgumentException("outing");
+        int pos=tides.coast.board.camp, time=start, total=0, deadline=closing;
+        var stops=new ArrayList<Stop>();
+        var visited=new HashSet<Integer>();
+        for (int id : order) {
+            if (id<0 || id>=parties.size() || !visited.add(id)) throw new IllegalArgumentException("pickup");
+            Party party=parties.get(id);
+            total += party.people;
+            deadline=Math.min(deadline,party.due);
+            if (total>seats) return Optional.empty();
+            var path=tides.route(pos,party.tile,time);
+            if (path.isEmpty()) return Optional.empty();
+            time=path.get().end()+party.help;
+            if (time>deadline) return Optional.empty();
+            stops.add(new Stop(id,path.get(),time));
+            pos=party.tile;
+        }
+        var back=tides.route(pos,tides.coast.board.camp,time);
+        if (back.isEmpty() || back.get().end()>deadline) return Optional.empty();
+        return Optional.of(new Run(start,stops,back.get(),total));
+    }
 }
