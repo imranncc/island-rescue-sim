@@ -1,0 +1,20 @@
+058  Audit the passenger count and service clock independently
+
+Expected behavior
+Reject inflated occupancy, a second copy of the trip and an altered service clock.
+
+Failure under test
+A changed credit total can leave every path looking legitimate.
+
+Regression source
+tests/PartyTest.java  check58()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C?"),Map.of()),List.of(new Relief.Party(1,2,1,5)),3,5);
+var run=r.outing(0,List.of(0)).orElseThrow();
+r.audit(new Relief.Plan(List.of(run)));
+var fake = new Relief.Run(0,run.stops(),run.back(),3);
+BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(fake))));
+BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(run,run))));
+var changed = new Relief.Run(0,List.of(new Relief.Stop(0,run.stops().get(0).path(),0)),run.back(),2);
+BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(changed))));

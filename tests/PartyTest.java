@@ -6,6 +6,7 @@ class PartyTest {
         check55();
         check56();
         check57();
+        check58();
     }
 
     static void check54() throws Exception {
@@ -42,5 +43,16 @@ class PartyTest {
         assert r.play(orders).orElseThrow().end()==6;
         assert new Relief(r.tides,r.parties,1,5).play(orders).isEmpty();
         BoardTest.bad(() -> r.play(List.of(List.of(0),List.of(0))));
+    }
+
+    static void check58() throws Exception {
+        var r = new Relief(new Tides(new Coast("C?"),Map.of()),List.of(new Relief.Party(1,2,1,5)),3,5);
+        var run=r.outing(0,List.of(0)).orElseThrow();
+        r.audit(new Relief.Plan(List.of(run)));
+        var fake = new Relief.Run(0,run.stops(),run.back(),3);
+        BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(fake))));
+        BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(run,run))));
+        var changed = new Relief.Run(0,List.of(new Relief.Stop(0,run.stops().get(0).path(),0)),run.back(),2);
+        BoardTest.bad(() -> r.audit(new Relief.Plan(List.of(changed))));
     }
 }

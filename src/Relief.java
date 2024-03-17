@@ -93,4 +93,29 @@ final class Relief {
         }
         return Optional.of(new Plan(runs));
     }
+
+    void audit(Plan plan) {
+        int clock=0, camp=tides.coast.board.camp;
+        var saved=new HashSet<Integer>();
+        for (Run trip : plan.trips) {
+            int p=camp, load=0, due=closing;
+            if (trip.start!=clock || trip.stops.isEmpty()) throw new IllegalArgumentException("trip");
+            for (Stop stop : trip.stops) {
+                if (stop.id<0 || stop.id>=parties.size() || !saved.add(stop.id))
+                    throw new IllegalArgumentException("duplicate or unknown");
+                Party party=parties.get(stop.id);
+                tides.verify(stop.path,p,party.tile);
+                if (stop.path.start()!=clock || stop.ready!=stop.path.end()+party.help)
+                    throw new IllegalArgumentException("service");
+                load+=party.people;
+                due=Math.min(due,party.due);
+                p=party.tile;
+                clock=stop.ready;
+            }
+            tides.verify(trip.back,p,camp);
+            if (trip.back.start()!=clock || load>seats || load!=trip.people || trip.end()>due)
+                throw new IllegalArgumentException("return");
+            clock=trip.end();
+        }
+    }
 }

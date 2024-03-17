@@ -1,0 +1,13 @@
+058  Audit the passenger count and service clock independently
+
+Result    PASS
+Check     PartyTest.check58
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Reject inflated occupancy, a second copy of the trip and an altered service clock.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.
