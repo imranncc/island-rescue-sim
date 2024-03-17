@@ -72,4 +72,16 @@ final class Planner {
     Relief.Plan best() {
         return table().stream().flatMap(Optional::stream).min(PREFERENCE).orElseThrow();
     }
+
+    List<Relief.Plan> frontier() {
+        var sorted=table().stream().flatMap(Optional::stream)
+                .sorted(Comparator.comparingInt(Relief.Plan::end).thenComparing(PREFERENCE)).toList();
+        int best=-1;
+        var result=new ArrayList<Relief.Plan>();
+        for (var plan : sorted) if (plan.safe()>best) {
+            result.add(plan);
+            best=plan.safe();
+        }
+        return List.copyOf(result);
+    }
 }

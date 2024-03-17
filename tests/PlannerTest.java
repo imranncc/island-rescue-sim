@@ -6,6 +6,7 @@ class PlannerTest {
         check62();
         check63();
         check64();
+        check65();
     }
 
     static void check61() throws Exception {
@@ -39,5 +40,11 @@ class PlannerTest {
             assert best.safe()==n && best.end()==(n==2?2:4);
             p.world.audit(best);
         }
+    }
+
+    static void check65() throws Exception {
+        var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6));
+        assert p.frontier().stream().map(Relief.Plan::end).toList().equals(List.of(0,2,6));
     }
 }

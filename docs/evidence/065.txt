@@ -1,0 +1,15 @@
+065  Show the earliest finish for each improvement in rescues
+
+Expected behavior
+Keep zero, two and six ticks while dropping a redundant four-tick return.
+
+Failure under test
+A slower plan with the same rescue count can masquerade as progress.
+
+Regression source
+tests/PlannerTest.java  check65()
+
+Test excerpt
+var p = new Planner(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6));
+assert p.frontier().stream().map(Relief.Plan::end).toList().equals(List.of(0,2,6));

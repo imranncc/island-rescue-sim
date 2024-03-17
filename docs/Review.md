@@ -122,3 +122,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 062 | [Compare pickup orders for a fixed passenger list](decisions/062.md) | [Evidence](evidence/062.txt) | [Verification](verification/062.txt) |
 | 063 | [Keep the earliest return for each rescued subset](decisions/063.md) | [Evidence](evidence/063.txt) | [Verification](verification/063.txt) |
 | 064 | [Maximize people home and break ties by completion time](decisions/064.md) | [Evidence](evidence/064.txt) | [Verification](verification/064.txt) |
+| 065 | [Show the earliest finish for each improvement in rescues](decisions/065.md) | [Evidence](evidence/065.txt) | [Verification](verification/065.txt) |

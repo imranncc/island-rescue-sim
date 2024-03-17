@@ -1,0 +1,13 @@
+065  Show the earliest finish for each improvement in rescues
+
+Result    PASS
+Check     PlannerTest.check65
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Keep zero, two and six ticks while dropping a redundant four-tick return.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.
