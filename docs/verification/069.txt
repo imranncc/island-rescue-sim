@@ -1,0 +1,13 @@
+069  Close transit tiles while preserving the passenger roster
+
+Result    PASS
+Check     RecoveryTest.check69
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+Keep a slow detour and reject closures at camp or a household.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.

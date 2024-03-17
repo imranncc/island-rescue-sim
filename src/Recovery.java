@@ -11,4 +11,27 @@ final class Recovery {
         }
         return new Relief(new Tides(r.tides.coast,gates),r.parties,r.seats,r.closing);
     }
+
+    static Relief block(Relief r,Set<Integer> closed) {
+        var b=r.tides.coast.board;
+        for (int q : closed) {
+            r.tides.coast.entry(q);
+            if (b.tile(q)!='.') throw new IllegalArgumentException("only transit land");
+        }
+        String[] rows=new String[b.size/b.width];
+        for (int y=0;y<rows.length;y++) {
+            var row=new StringBuilder();
+            for (int x=0;x<b.width;x++) {
+                int q=y*b.width+x;
+                char c=b.tile(q);
+                if (closed.contains(q)) c='#';
+                else if (c=='.') c=(char)('0'+r.tides.coast.entry(q));
+                row.append(c);
+            }
+            rows[y]=row.toString();
+        }
+        var gates=new HashMap<>(r.tides.gates);
+        closed.forEach(gates::remove);
+        return new Relief(new Tides(new Coast(rows),gates),r.parties,r.seats,r.closing);
+    }
 }

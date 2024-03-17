@@ -131,3 +131,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 068 | [Shift crossing windows without changing the original coast](decisions/068.md) | [Evidence](evidence/068.txt) | [Verification](verification/068.txt) |
+| 069 | [Close transit tiles while preserving the passenger roster](decisions/069.md) | [Evidence](evidence/069.txt) | [Verification](verification/069.txt) |
