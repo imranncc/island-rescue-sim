@@ -1,0 +1,19 @@
+060  Combine compatible pickups before returning to camp
+
+Expected behavior
+Share one four-tick walk for two groups and skip an extension that misses the first deadline.
+
+Failure under test
+Filling spare seats without rechecking deadlines can lose the first pickup.
+
+Regression source
+tests/PartyTest.java  check60()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,4)),2,4);
+assert r.pack().safe()==2 && r.pack().trips().size()==1;
+assert r.singles(Relief.Order.DUE).safe()==1;
+var tight = new Relief(r.tides,List.of(new Relief.Party(1,1,0,2),r.parties.get(1)),2,4);
+assert tight.pack().safe()==1;
+r.audit(r.pack());

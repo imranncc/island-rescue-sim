@@ -112,3 +112,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 057 | [Carry elapsed time across multiple returns to camp](decisions/057.md) | [Evidence](evidence/057.txt) | [Verification](verification/057.txt) |
 | 058 | [Audit the passenger count and service clock independently](decisions/058.md) | [Evidence](evidence/058.txt) | [Verification](verification/058.txt) |
 | 059 | [Compare three rules for single-household outings](decisions/059.md) | [Evidence](evidence/059.txt) | [Verification](verification/059.txt) |
+| 060 | [Combine compatible pickups before returning to camp](decisions/060.md) | [Evidence](evidence/060.txt) | [Verification](verification/060.txt) |

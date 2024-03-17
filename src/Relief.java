@@ -149,4 +149,35 @@ final class Relief {
         }
         return new Plan(runs);
     }
+
+    Plan pack() {
+        var done=new HashSet<Integer>();
+        var runs=new ArrayList<Run>();
+        int now=0;
+        while (true) {
+            List<Integer> order=new ArrayList<>();
+            Run chosen=null;
+            while (true) {
+                Run best=null;
+                int pick=-1;
+                for (int id=0;id<parties.size();id++) {
+                    if (done.contains(id)) continue;
+                    var trial=new ArrayList<>(order);
+                    trial.add(id);
+                    var option=outing(now,trial);
+                    if (option.isPresent() && (best==null || option.get().end()<best.end())) {
+                        best=option.get();
+                        pick=id;
+                    }
+                }
+                if (best==null) break;
+                done.add(pick);
+                order.add(pick);
+                chosen=best;
+            }
+            if (chosen==null) return new Plan(runs);
+            runs.add(chosen);
+            now=chosen.end();
+        }
+    }
 }

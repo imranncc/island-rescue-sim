@@ -8,6 +8,7 @@ class PartyTest {
         check57();
         check58();
         check59();
+        check60();
     }
 
     static void check54() throws Exception {
@@ -63,5 +64,15 @@ class PartyTest {
         assert r.singles(Relief.Order.FIRST_HOME).safe()==1;
         assert r.singles(Relief.Order.DUE).safe()==3 && r.singles(Relief.Order.LARGEST).safe()==3;
         for (var rule : Relief.Order.values()) r.audit(r.singles(rule));
+    }
+
+    static void check60() throws Exception {
+        var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,4)),2,4);
+        assert r.pack().safe()==2 && r.pack().trips().size()==1;
+        assert r.singles(Relief.Order.DUE).safe()==1;
+        var tight = new Relief(r.tides,List.of(new Relief.Party(1,1,0,2),r.parties.get(1)),2,4);
+        assert tight.pack().safe()==1;
+        r.audit(r.pack());
     }
 }

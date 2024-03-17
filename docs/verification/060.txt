@@ -1,0 +1,13 @@
+060  Combine compatible pickups before returning to camp
+
+Result    PASS
+Check     PartyTest.check60
+Runtime   JDK 21 with Java 17 target
+Suite     30 test programs passed with assertions enabled
+
+Verified condition
+Share one four-tick walk for two groups and skip an extension that misses the first deadline.
+
+Reproduce from the project root
+./check.sh
+Look for passed PartyTest.
