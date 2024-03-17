@@ -26,4 +26,24 @@ final class Planner {
             if ((mask & used)==0 && people(mask)<=world.seats) options.add(mask);
         return List.copyOf(options);
     }
+
+    Optional<Relief.Run> fastest(int mask,int time) {
+        if (people(mask)==0 || people(mask)>world.seats) return Optional.empty();
+        return Optional.ofNullable(order(mask,time,new ArrayList<>(),null));
+    }
+
+    private Relief.Run order(int remaining,int time,List<Integer> path,Relief.Run best) {
+        if (remaining==0) {
+            var option=world.outing(time,path);
+            if (option.isPresent() && (best==null || option.get().end()<best.end())) return option.get();
+            return best;
+        }
+        for (int i=0;i<world.parties.size();i++) {
+            if ((remaining & 1<<i)==0) continue;
+            path.add(i);
+            best=order(remaining ^ (1<<i),time,path,best);
+            path.remove(path.size()-1);
+        }
+        return best;
+    }
 }

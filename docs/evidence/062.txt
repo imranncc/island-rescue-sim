@@ -1,0 +1,17 @@
+062  Compare pickup orders for a fixed passenger list
+
+Expected behavior
+Compare both orders through a timed gate and keep the earlier return.
+
+Failure under test
+A feasible load can appear late when tried in just one order.
+
+Regression source
+tests/PlannerTest.java  check62()
+
+Test excerpt
+var t = new Tides(new Coast("?C?"),Map.of(0,new Tides.Window(6,3,1)));
+var p = new Planner(new Relief(t,List.of(new Relief.Party(0,1,0,4),new Relief.Party(2,1,0,4)),2,4));
+assert p.world.outing(0,List.of(0,1)).isEmpty();
+assert p.fastest(3,0).orElseThrow().stops().get(0).id()==1;
+assert p.fastest(3,1).isEmpty();

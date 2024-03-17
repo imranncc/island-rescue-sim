@@ -3,6 +3,7 @@ import java.util.*;
 class PlannerTest {
     public static void main(String[] args) throws Exception {
         check61();
+        check62();
     }
 
     static void check61() throws Exception {
@@ -10,5 +11,13 @@ class PlannerTest {
                 new Relief.Party(1,2,0,7),new Relief.Party(2,1,0,7)),2,7));
         assert p.loads(0).equals(List.of(1,2)) && p.loads(1).equals(List.of(2));
         BoardTest.bad(() -> p.loads(4));
+    }
+
+    static void check62() throws Exception {
+        var t = new Tides(new Coast("?C?"),Map.of(0,new Tides.Window(6,3,1)));
+        var p = new Planner(new Relief(t,List.of(new Relief.Party(0,1,0,4),new Relief.Party(2,1,0,4)),2,4));
+        assert p.world.outing(0,List.of(0,1)).isEmpty();
+        assert p.fastest(3,0).orElseThrow().stops().get(0).id()==1;
+        assert p.fastest(3,1).isEmpty();
     }
 }

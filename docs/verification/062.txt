@@ -1,0 +1,13 @@
+062  Compare pickup orders for a fixed passenger list
+
+Result    PASS
+Check     PlannerTest.check62
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Compare both orders through a timed gate and keep the earlier return.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.

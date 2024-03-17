@@ -119,3 +119,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 061 | [Enumerate feasible household loads without duplicate pickups](decisions/061.md) | [Evidence](evidence/061.txt) | [Verification](verification/061.txt) |
+| 062 | [Compare pickup orders for a fixed passenger list](decisions/062.md) | [Evidence](evidence/062.txt) | [Verification](verification/062.txt) |
