@@ -65,4 +65,11 @@ final class Planner {
         }
         return List.copyOf(rows);
     }
+
+    static final Comparator<Relief.Plan> PREFERENCE =
+            Comparator.comparingInt(Relief.Plan::safe).reversed().thenComparingInt(Relief.Plan::end);
+
+    Relief.Plan best() {
+        return table().stream().flatMap(Optional::stream).min(PREFERENCE).orElseThrow();
+    }
 }

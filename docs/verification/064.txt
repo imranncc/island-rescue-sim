@@ -1,0 +1,13 @@
+064  Maximize people home and break ties by completion time
+
+Result    PASS
+Check     PlannerTest.check64
+Runtime   JDK 21 with Java 17 target
+Suite     31 test programs passed with assertions enabled
+
+Verified condition
+Choose four people over two and prefer the near pickup at equal size.
+
+Reproduce from the project root
+./check.sh
+Look for passed PlannerTest.

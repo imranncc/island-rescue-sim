@@ -5,6 +5,7 @@ class PlannerTest {
         check61();
         check62();
         check63();
+        check64();
     }
 
     static void check61() throws Exception {
@@ -28,5 +29,15 @@ class PlannerTest {
         var rows=p.table();
         assert rows.get(3).orElseThrow().orders().equals(List.of(List.of(1),List.of(0)));
         assert rows.get(3).get().end()==6;
+    }
+
+    static void check64() throws Exception {
+        var t = new Tides(new Coast("C??"),Map.of());
+        for (int n : List.of(2,4)) {
+            var p = new Planner(new Relief(t,List.of(new Relief.Party(1,2,0,4),new Relief.Party(2,n,0,4)),n,4));
+            var best=p.best();
+            assert best.safe()==n && best.end()==(n==2?2:4);
+            p.world.audit(best);
+        }
     }
 }

@@ -1,0 +1,19 @@
+064  Maximize people home and break ties by completion time
+
+Expected behavior
+Choose four people over two and prefer the near pickup at equal size.
+
+Failure under test
+Two small groups can be mistaken for more people than one large group.
+
+Regression source
+tests/PlannerTest.java  check64()
+
+Test excerpt
+var t = new Tides(new Coast("C??"),Map.of());
+for (int n : List.of(2,4)) {
+    var p = new Planner(new Relief(t,List.of(new Relief.Party(1,2,0,4),new Relief.Party(2,n,0,4)),n,4));
+    var best=p.best();
+    assert best.safe()==n && best.end()==(n==2?2:4);
+    p.world.audit(best);
+}
