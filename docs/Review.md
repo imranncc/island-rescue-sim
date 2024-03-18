@@ -135,3 +135,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 070 | [Extend one pickup time without moving its deadline](decisions/070.md) | [Evidence](evidence/070.txt) | [Verification](verification/070.txt) |
 | 071 | [Checkpoint only completed returns at camp](decisions/071.md) | [Evidence](evidence/071.txt) | [Verification](verification/071.txt) |
 | 072 | [Reject incompatible boards when resuming a trip](decisions/072.md) | [Evidence](evidence/072.txt) | [Verification](verification/072.txt) |
+| 073 | [Resume with remaining households on the updated coast](decisions/073.md) | [Evidence](evidence/073.txt) | [Verification](verification/073.txt) |

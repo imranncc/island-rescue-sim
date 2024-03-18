@@ -1,0 +1,18 @@
+073  Resume with remaining households on the updated coast
+
+Expected behavior
+A service delay leaves one safe. Without it the second trip starts at two and ends at six.
+
+Failure under test
+Restarting at zero can claim a pickup after its real deadline.
+
+Regression source
+tests/RecoveryTest.java  check73()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6);
+var c=Recovery.resume(r,r,r.pack(),1);
+assert c.safe()==2 && c.end()==6 && c.after().trips().get(0).start()==2;
+var shortRun=Recovery.resume(r,Recovery.delay(r,1,1),r.pack(),1);
+assert shortRun.safe()==1 && shortRun.end()==2;

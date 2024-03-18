@@ -7,6 +7,7 @@ class RecoveryTest {
         check70();
         check71();
         check72();
+        check73();
     }
 
     static void check68() throws Exception {
@@ -44,5 +45,14 @@ class RecoveryTest {
         Recovery.compatible(r,Recovery.delay(r,0,1),r.pack(),1);
         BoardTest.bad(() -> Recovery.compatible(r,new Relief(r.tides,List.of(new Relief.Party(1,2,0,4)),2,4),r.pack(),1));
         BoardTest.bad(() -> Recovery.compatible(r,new Relief(r.tides,r.parties,2,1),r.pack(),1));
+    }
+
+    static void check73() throws Exception {
+        var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6);
+        var c=Recovery.resume(r,r,r.pack(),1);
+        assert c.safe()==2 && c.end()==6 && c.after().trips().get(0).start()==2;
+        var shortRun=Recovery.resume(r,Recovery.delay(r,1,1),r.pack(),1);
+        assert shortRun.safe()==1 && shortRun.end()==2;
     }
 }

@@ -1,0 +1,13 @@
+073  Resume with remaining households on the updated coast
+
+Result    PASS
+Check     RecoveryTest.check73
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+A service delay leaves one safe. Without it the second trip starts at two and ends at six.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.

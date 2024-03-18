@@ -70,4 +70,29 @@ final class Recovery {
         }
 
     }
+
+    record Continuation(Checkpoint before,Relief.Plan after) {
+        int safe() { return before.people + after.safe(); }
+        int end() { return after.trips().isEmpty()?before.clock:after.end(); }
+    }
+
+    static Continuation resume(Relief old,Relief next,Relief.Plan plan,int count) {
+        compatible(old,next,plan,count);
+        var cp=checkpoint(old,plan,count);
+        int time=cp.clock;
+        var trips=new ArrayList<Relief.Run>();
+        var pending=new ArrayList<>(cp.waiting);
+        while (!pending.isEmpty()) {
+            Relief.Run best=null;
+            for (int id : pending) {
+                var option=next.outing(time,List.of(id));
+                if (option.isPresent() && (best==null || option.get().end()<best.end())) best=option.get();
+            }
+            if (best==null) break;
+            pending.remove(Integer.valueOf(best.stops().get(0).id()));
+            trips.add(best);
+            time=best.end();
+        }
+        return new Continuation(cp,new Relief.Plan(trips));
+    }
 }
