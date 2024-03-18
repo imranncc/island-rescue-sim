@@ -1,0 +1,16 @@
+072  Reject incompatible boards when resuming a trip
+
+Expected behavior
+Accept a service delay but reject a passenger change and a clock before the checkpoint.
+
+Failure under test
+Reordered IDs can turn a delivered family into a waiting one.
+
+Regression source
+tests/RecoveryTest.java  check72()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C?"),Map.of()),List.of(new Relief.Party(1,1,0,4)),2,4);
+Recovery.compatible(r,Recovery.delay(r,0,1),r.pack(),1);
+BoardTest.bad(() -> Recovery.compatible(r,new Relief(r.tides,List.of(new Relief.Party(1,2,0,4)),2,4),r.pack(),1));
+BoardTest.bad(() -> Recovery.compatible(r,new Relief(r.tides,r.parties,2,1),r.pack(),1));

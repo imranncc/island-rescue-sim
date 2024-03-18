@@ -1,0 +1,13 @@
+072  Reject incompatible boards when resuming a trip
+
+Result    PASS
+Check     RecoveryTest.check72
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+Accept a service delay but reject a passenger change and a clock before the checkpoint.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.

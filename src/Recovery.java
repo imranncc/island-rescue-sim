@@ -55,4 +55,19 @@ final class Recovery {
         for (int i=0;i<r.parties.size();i++) if (!done.contains(i)) waiting.add(i);
         return new Checkpoint(count,prefix.safe(),prefix.end(),List.copyOf(waiting));
     }
+
+    static void compatible(Relief old,Relief next,Relief.Plan plan,int count) {
+        var cp=checkpoint(old,plan,count);
+        var a=old.tides.coast.board;
+        var b=next.tides.coast.board;
+        if (a.size!=b.size || a.width!=b.width || a.camp!=b.camp || old.parties.size()!=next.parties.size()
+                || next.closing<cp.clock) throw new IllegalArgumentException("different incident");
+        for (int i=0;i<old.parties.size();i++) {
+            var was=old.parties.get(i);
+            var now=next.parties.get(i);
+            if (was.tile()!=now.tile() || was.people()!=now.people() || was.due()!=now.due())
+                throw new IllegalArgumentException("changed roster");
+        }
+
+    }
 }
