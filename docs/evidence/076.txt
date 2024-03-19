@@ -1,0 +1,16 @@
+076  Compare all five schedules against the same feasible bound
+
+Expected behavior
+On the tight shore single trips lose one person while combined pickups match the bound.
+
+Failure under test
+Changing the roster or denominator can erase a missed rescue.
+
+Regression source
+tests/StudyTest.java  check76()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,4)),2,4);
+var rows=Study.compare(r);
+assert rows.size()==5 && rows.get(0).gap()==1 && rows.get(3).gap()==0 && rows.get(4).gap()==0;

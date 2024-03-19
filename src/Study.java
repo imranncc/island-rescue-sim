@@ -17,4 +17,21 @@ final class Study {
         }
         return new Score(plan.safe(),groups,plan.end(),plan.end()-wait-help,wait,help);
     }
+
+    record Row(String policy,Score score,int gap) {}
+
+    static List<Row> compare(Relief world) {
+        var optimal=new Planner(world).best();
+        var plans=new LinkedHashMap<String,Relief.Plan>();
+        for (var rule : Relief.Order.values()) plans.put(rule.name(),world.singles(rule));
+        plans.put("PACK",world.pack());
+        plans.put("EXACT",optimal);
+        var rows=new ArrayList<Row>();
+        plans.forEach((name,plan) -> {
+            Score s=score(world,plan);
+            if (s.safe>optimal.safe()) throw new IllegalStateException("invalid bound");
+            rows.add(new Row(name,s,optimal.safe()-s.safe));
+        });
+        return List.copyOf(rows);
+    }
 }

@@ -1,0 +1,13 @@
+076  Compare all five schedules against the same feasible bound
+
+Result    PASS
+Check     StudyTest.check76
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+On the tight shore single trips lose one person while combined pickups match the bound.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.
