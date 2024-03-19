@@ -1,0 +1,17 @@
+074  Measure how closing a footpath changes the best return
+
+Expected behavior
+A redundant shore costs four extra ticks. A lone causeway loses the party.
+
+Failure under test
+Measuring only the first path ignores alternatives.
+
+Regression source
+tests/RecoveryTest.java  check74()
+
+Test excerpt
+var roster=List.of(new Relief.Party(2,2,0,10));
+var r = new Relief(new Tides(new Coast("C.?","..."),Map.of()),roster,2,10);
+assert Recovery.cuts(r).equals(List.of(new Recovery.Impact(1,0,4)));
+var thin=new Relief(new Tides(new Coast("C.?"),Map.of()),roster,2,10);
+assert Recovery.cuts(thin).get(0).lost()==2;

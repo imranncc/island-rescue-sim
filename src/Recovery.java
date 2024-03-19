@@ -95,4 +95,18 @@ final class Recovery {
         }
         return new Continuation(cp,new Relief.Plan(trips));
     }
+
+    record Impact(int tile,int lost,int extraTime) {}
+
+    static List<Impact> cuts(Relief r) {
+        if (r.parties.size()>4 || r.tides.coast.board.size>25) throw new IllegalArgumentException("cut study");
+        var baseline=new Planner(r).best();
+        var impacts=new ArrayList<Impact>();
+        for (int p=0;p<r.tides.coast.board.size;p++) if (r.tides.coast.board.tile(p)=='.') {
+            var altered=new Planner(block(r,Set.of(p))).best();
+            if (altered.safe()!=baseline.safe() || altered.end()!=baseline.end())
+                impacts.add(new Impact(p,baseline.safe()-altered.safe(),altered.end()-baseline.end()));
+        }
+        return List.copyOf(impacts);
+    }
 }

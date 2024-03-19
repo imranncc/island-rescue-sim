@@ -136,3 +136,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 071 | [Checkpoint only completed returns at camp](decisions/071.md) | [Evidence](evidence/071.txt) | [Verification](verification/071.txt) |
 | 072 | [Reject incompatible boards when resuming a trip](decisions/072.md) | [Evidence](evidence/072.txt) | [Verification](verification/072.txt) |
 | 073 | [Resume with remaining households on the updated coast](decisions/073.md) | [Evidence](evidence/073.txt) | [Verification](verification/073.txt) |
+| 074 | [Measure how closing a footpath changes the best return](decisions/074.md) | [Evidence](evidence/074.txt) | [Verification](verification/074.txt) |

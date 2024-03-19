@@ -8,6 +8,7 @@ class RecoveryTest {
         check71();
         check72();
         check73();
+        check74();
     }
 
     static void check68() throws Exception {
@@ -54,5 +55,13 @@ class RecoveryTest {
         assert c.safe()==2 && c.end()==6 && c.after().trips().get(0).start()==2;
         var shortRun=Recovery.resume(r,Recovery.delay(r,1,1),r.pack(),1);
         assert shortRun.safe()==1 && shortRun.end()==2;
+    }
+
+    static void check74() throws Exception {
+        var roster=List.of(new Relief.Party(2,2,0,10));
+        var r = new Relief(new Tides(new Coast("C.?","..."),Map.of()),roster,2,10);
+        assert Recovery.cuts(r).equals(List.of(new Recovery.Impact(1,0,4)));
+        var thin=new Relief(new Tides(new Coast("C.?"),Map.of()),roster,2,10);
+        assert Recovery.cuts(thin).get(0).lost()==2;
     }
 }

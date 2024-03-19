@@ -1,0 +1,13 @@
+074  Measure how closing a footpath changes the best return
+
+Result    PASS
+Check     RecoveryTest.check74
+Runtime   JDK 21 with Java 17 target
+Suite     32 test programs passed with assertions enabled
+
+Verified condition
+A redundant shore costs four extra ticks. A lone causeway loses the party.
+
+Reproduce from the project root
+./check.sh
+Look for passed RecoveryTest.
