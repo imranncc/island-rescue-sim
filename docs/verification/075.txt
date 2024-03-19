@@ -1,0 +1,13 @@
+075  Break return time into walking, waiting and assistance
+
+Result    PASS
+Check     StudyTest.check75
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+Explain six ticks as two walking, two waiting and two helping.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.

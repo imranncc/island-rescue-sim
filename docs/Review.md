@@ -137,3 +137,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 072 | [Reject incompatible boards when resuming a trip](decisions/072.md) | [Evidence](evidence/072.txt) | [Verification](verification/072.txt) |
 | 073 | [Resume with remaining households on the updated coast](decisions/073.md) | [Evidence](evidence/073.txt) | [Verification](verification/073.txt) |
 | 074 | [Measure how closing a footpath changes the best return](decisions/074.md) | [Evidence](evidence/074.txt) | [Verification](verification/074.txt) |
+
+## Paired comparisons
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 075 | [Break return time into walking, waiting and assistance](decisions/075.md) | [Evidence](evidence/075.txt) | [Verification](verification/075.txt) |
