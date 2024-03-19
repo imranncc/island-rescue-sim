@@ -1,0 +1,15 @@
+077  Find the smallest useful increase in carrying capacity
+
+Expected behavior
+Two seats reduce the same rescue from six ticks to four. More seats add nothing.
+
+Failure under test
+Counting only extra passengers hides a shared trip.
+
+Regression source
+tests/StudyTest.java  check77()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,6),new Relief.Party(2,1,0,6)),1,6);
+assert Study.capacities(r,5).equals(List.of(new Study.Capacity(1,2,6),new Study.Capacity(2,2,4)));

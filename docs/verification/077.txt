@@ -1,0 +1,13 @@
+077  Find the smallest useful increase in carrying capacity
+
+Result    PASS
+Check     StudyTest.check77
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+Two seats reduce the same rescue from six ticks to four. More seats add nothing.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.

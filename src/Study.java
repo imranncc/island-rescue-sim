@@ -34,4 +34,22 @@ final class Study {
         });
         return List.copyOf(rows);
     }
+
+    record Capacity(int seats,int safe,int time) {}
+
+    static List<Capacity> capacities(Relief r,int maximum) {
+        if (maximum<1 || maximum>20 || r.parties.size()>4) throw new IllegalArgumentException("capacity study");
+        var result=new ArrayList<Capacity>();
+        int last=-1, finish=-1;
+        for (int seats=1;seats<=maximum;seats++) {
+            var plan=new Planner(new Relief(r.tides,r.parties,seats,r.closing)).best();
+            if (plan.safe()<last || plan.safe()==last && plan.end()>finish)
+                throw new IllegalStateException("lost feasible schedule");
+            if (plan.safe()!=last || plan.end()!=finish)
+                result.add(new Capacity(seats,plan.safe(),plan.end()));
+            last=plan.safe();
+            finish=plan.end();
+        }
+        return List.copyOf(result);
+    }
 }
