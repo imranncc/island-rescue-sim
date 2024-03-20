@@ -64,4 +64,15 @@ final class Study {
         }
         return List.copyOf(result);
     }
+
+    record Margin(int id,int spare) {}
+
+    static List<Margin> margins(Relief r,Relief.Plan p) {
+        r.audit(p);
+        var result=new ArrayList<Margin>();
+        for (var trip : p.trips()) for (var stop : trip.stops())
+            result.add(new Margin(stop.id(),Math.min(r.closing,r.parties.get(stop.id()).due())-trip.end()));
+        result.sort(Comparator.comparingInt(Margin::spare).thenComparingInt(Margin::id));
+        return List.copyOf(result);
+    }
 }

@@ -1,0 +1,15 @@
+079  Report each household’s margin at the shared return
+
+Expected behavior
+One shared return leaves no spare time for the first party and two for the second.
+
+Failure under test
+A pickup timestamp exaggerates the time left after bringing everyone home.
+
+Regression source
+tests/StudyTest.java  check79()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+        new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,9)),2,6);
+assert Study.margins(r,r.pack()).equals(List.of(new Study.Margin(0,0),new Study.Margin(1,2)));

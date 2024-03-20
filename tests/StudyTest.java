@@ -6,6 +6,7 @@ class StudyTest {
         check76();
         check77();
         check78();
+        check79();
     }
 
     static void check75() throws Exception {
@@ -32,5 +33,11 @@ class StudyTest {
                 List.of(new Relief.Party(1,1,0,2)),1,2);
         assert Study.phases(r,5).stream().map(Study.Phase::optimal).toList().equals(List.of(1,0,0,0,0));
         BoardTest.bad(() -> Study.phases(r,61));
+    }
+
+    static void check79() throws Exception {
+        var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,9)),2,6);
+        assert Study.margins(r,r.pack()).equals(List.of(new Study.Margin(0,0),new Study.Margin(1,2)));
     }
 }

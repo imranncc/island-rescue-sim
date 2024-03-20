@@ -146,3 +146,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 076 | [Compare all five schedules against the same feasible bound](decisions/076.md) | [Evidence](evidence/076.txt) | [Verification](verification/076.txt) |
 | 077 | [Find the smallest useful increase in carrying capacity](decisions/077.md) | [Evidence](evidence/077.txt) | [Verification](verification/077.txt) |
 | 078 | [Measure sensitivity to the crossing clock](decisions/078.md) | [Evidence](evidence/078.txt) | [Verification](verification/078.txt) |
+| 079 | [Report each household’s margin at the shared return](decisions/079.md) | [Evidence](evidence/079.txt) | [Verification](verification/079.txt) |

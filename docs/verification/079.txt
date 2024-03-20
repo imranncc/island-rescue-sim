@@ -1,0 +1,13 @@
+079  Report each household’s margin at the shared return
+
+Result    PASS
+Check     StudyTest.check79
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+One shared return leaves no spare time for the first party and two for the second.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.
