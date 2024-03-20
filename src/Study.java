@@ -52,4 +52,16 @@ final class Study {
         }
         return List.copyOf(result);
     }
+
+    record Phase(int shift,int optimal,int packed) {}
+
+    static List<Phase> phases(Relief r,int count) {
+        if (count<1 || count>60 || r.parties.size()>4) throw new IllegalArgumentException("phase study");
+        var result=new ArrayList<Phase>();
+        for (int shift=0;shift<count;shift++) {
+            var instance=Recovery.shift(r,shift);
+            result.add(new Phase(shift,new Planner(instance).best().safe(),instance.pack().safe()));
+        }
+        return List.copyOf(result);
+    }
 }

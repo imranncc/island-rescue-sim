@@ -1,0 +1,13 @@
+078  Measure sensitivity to the crossing clock
+
+Result    PASS
+Check     StudyTest.check78
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+Only one of five starts admits a two-tick return.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.

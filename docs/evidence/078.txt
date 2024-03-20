@@ -1,0 +1,16 @@
+078  Measure sensitivity to the crossing clock
+
+Expected behavior
+Only one of five starts admits a two-tick return.
+
+Failure under test
+A favorable initial opening can make a fragile outing look reliable.
+
+Regression source
+tests/StudyTest.java  check78()
+
+Test excerpt
+var r = new Relief(new Tides(new Coast("C?"),Map.of(1,new Tides.Window(5,1,1))),
+        List.of(new Relief.Party(1,1,0,2)),1,2);
+assert Study.phases(r,5).stream().map(Study.Phase::optimal).toList().equals(List.of(1,0,0,0,0));
+BoardTest.bad(() -> Study.phases(r,61));

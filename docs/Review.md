@@ -145,3 +145,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 075 | [Break return time into walking, waiting and assistance](decisions/075.md) | [Evidence](evidence/075.txt) | [Verification](verification/075.txt) |
 | 076 | [Compare all five schedules against the same feasible bound](decisions/076.md) | [Evidence](evidence/076.txt) | [Verification](verification/076.txt) |
 | 077 | [Find the smallest useful increase in carrying capacity](decisions/077.md) | [Evidence](evidence/077.txt) | [Verification](verification/077.txt) |
+| 078 | [Measure sensitivity to the crossing clock](decisions/078.md) | [Evidence](evidence/078.txt) | [Verification](verification/078.txt) |
