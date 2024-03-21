@@ -93,4 +93,13 @@ final class Study {
         }
         return new Trial(worlds.size(),wins,worlds.size()-wins-losses,losses,worst,first);
     }
+
+    static List<Relief> corridorFamily() {
+        var worlds=new ArrayList<Relief>();
+        for (int n=1;n<=3;n++) for (int seats=1;seats<=4;seats++)
+            for (int close=3;close<=8;close++) for (int help=0;help<=1;help++)
+                worlds.add(new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
+                        new Relief.Party(1,1,help,8),new Relief.Party(2,n,0,5)),seats,close));
+        return List.copyOf(worlds);
+    }
 }

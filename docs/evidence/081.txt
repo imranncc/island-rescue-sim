@@ -1,0 +1,18 @@
+081  Enumerate a reproducible family of small corridor dilemmas
+
+Expected behavior
+Compare 144 scenarios and require examples in both directions as well as ties.
+
+Failure under test
+A hand-picked win can conceal losses on adjacent settings.
+
+Regression source
+tests/StudyTest.java  check81()
+
+Test excerpt
+var family=Study.corridorFamily();
+var result=Study.paired(family);
+assert result.trials()==144 && result.wins()>0 && result.losses()>0 && result.ties()>0;
+assert Study.paired(List.of(family.get(result.firstLoss()))).losses()==1;
+for (var r : family) assert Study.compare(r).get(4).gap()==0;
+System.out.println(result);

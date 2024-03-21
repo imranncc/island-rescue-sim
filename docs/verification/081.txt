@@ -1,0 +1,16 @@
+081  Enumerate a reproducible family of small corridor dilemmas
+
+Result    PASS
+Check     StudyTest.check81
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+Compare 144 scenarios and require examples in both directions as well as ties.
+
+Measured output
+Trial[trials=144, wins=24, ties=92, losses=28, largestLoss=3, firstLoss=6]
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.

@@ -8,6 +8,7 @@ class StudyTest {
         check78();
         check79();
         check80();
+        check81();
     }
 
     static void check75() throws Exception {
@@ -49,5 +50,14 @@ class StudyTest {
         var loss = new Relief(t,List.of(a,new Relief.Party(2,3,0,4)),3,4);
         assert Study.paired(List.of(win,new Relief(t,win.parties,2,6),loss))
                 .equals(new Study.Trial(3,1,1,1,2,2));
+    }
+
+    static void check81() throws Exception {
+        var family=Study.corridorFamily();
+        var result=Study.paired(family);
+        assert result.trials()==144 && result.wins()>0 && result.losses()>0 && result.ties()>0;
+        assert Study.paired(List.of(family.get(result.firstLoss()))).losses()==1;
+        for (var r : family) assert Study.compare(r).get(4).gap()==0;
+        System.out.println(result);
     }
 }
