@@ -75,4 +75,22 @@ final class Study {
         result.sort(Comparator.comparingInt(Margin::spare).thenComparingInt(Margin::id));
         return List.copyOf(result);
     }
+
+    record Trial(int trials,int wins,int ties,int losses,int largestLoss,int firstLoss) {}
+
+    static Trial paired(List<Relief> worlds) {
+        if (worlds.isEmpty() || worlds.size()>256) throw new IllegalArgumentException("trial count");
+        int wins=0, losses=0, worst=0, first=-1;
+        for (int i=0;i<worlds.size();i++) {
+            var r=worlds.get(i);
+            int delta=score(r,r.pack()).safe-score(r,r.singles(Relief.Order.DUE)).safe;
+            if (delta>0) wins++;
+            if (delta<0) {
+                losses++;
+                if (first<0) first=i;
+                worst=Math.max(worst,-delta);
+            }
+        }
+        return new Trial(worlds.size(),wins,worlds.size()-wins-losses,losses,worst,first);
+    }
 }

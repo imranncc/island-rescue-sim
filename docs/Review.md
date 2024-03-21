@@ -147,3 +147,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 077 | [Find the smallest useful increase in carrying capacity](decisions/077.md) | [Evidence](evidence/077.txt) | [Verification](verification/077.txt) |
 | 078 | [Measure sensitivity to the crossing clock](decisions/078.md) | [Evidence](evidence/078.txt) | [Verification](verification/078.txt) |
 | 079 | [Report each household’s margin at the shared return](decisions/079.md) | [Evidence](evidence/079.txt) | [Verification](verification/079.txt) |
+| 080 | [Keep losses visible in paired policy comparisons](decisions/080.md) | [Evidence](evidence/080.txt) | [Verification](verification/080.txt) |

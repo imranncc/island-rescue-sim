@@ -1,0 +1,13 @@
+080  Keep losses visible in paired policy comparisons
+
+Result    PASS
+Check     StudyTest.check80
+Runtime   JDK 21 with Java 17 target
+Suite     33 test programs passed with assertions enabled
+
+Verified condition
+One win, one tie and one two-person loss give the first loss at index two.
+
+Reproduce from the project root
+./check.sh
+Look for passed StudyTest.

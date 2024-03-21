@@ -1,0 +1,18 @@
+080  Keep losses visible in paired policy comparisons
+
+Expected behavior
+One win, one tie and one two-person loss give the first loss at index two.
+
+Failure under test
+A favorable average hides scenarios where packing saves fewer people.
+
+Regression source
+tests/StudyTest.java  check80()
+
+Test excerpt
+var t = new Tides(new Coast("C??"),Map.of());
+var a = new Relief.Party(1,1,0,6);
+var win = new Relief(t,List.of(a,new Relief.Party(2,1,0,4)),2,4);
+var loss = new Relief(t,List.of(a,new Relief.Party(2,3,0,4)),3,4);
+assert Study.paired(List.of(win,new Relief(t,win.parties,2,6),loss))
+        .equals(new Study.Trial(3,1,1,1,2,2));

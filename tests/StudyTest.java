@@ -7,6 +7,7 @@ class StudyTest {
         check77();
         check78();
         check79();
+        check80();
     }
 
     static void check75() throws Exception {
@@ -39,5 +40,14 @@ class StudyTest {
         var r = new Relief(new Tides(new Coast("C??"),Map.of()),List.of(
                 new Relief.Party(1,1,0,4),new Relief.Party(2,1,0,9)),2,6);
         assert Study.margins(r,r.pack()).equals(List.of(new Study.Margin(0,0),new Study.Margin(1,2)));
+    }
+
+    static void check80() throws Exception {
+        var t = new Tides(new Coast("C??"),Map.of());
+        var a = new Relief.Party(1,1,0,6);
+        var win = new Relief(t,List.of(a,new Relief.Party(2,1,0,4)),2,4);
+        var loss = new Relief(t,List.of(a,new Relief.Party(2,3,0,4)),3,4);
+        assert Study.paired(List.of(win,new Relief(t,win.parties,2,6),loss))
+                .equals(new Study.Trial(3,1,1,1,2,2));
     }
 }
