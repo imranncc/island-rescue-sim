@@ -1,0 +1,15 @@
+082  Read a bounded coast and closing clock from one line
+
+Expected behavior
+Accept a weighted rectangle and reject a wrong version, zero capacity and 65 cells.
+
+Failure under test
+A roster can request a search that exceeds the comparison limit.
+
+Regression source
+tests/ScenarioTest.java  check82()
+
+Test excerpt
+assert Scenario.header("COAST1 C2/?. 3 20").coast().entry(1)==2;
+for (String h : List.of("COAST2 C 1 9","COAST1 C 0 0","COAST1 C"+".".repeat(12)+("/"+".".repeat(13)).repeat(4)+" 2 9"))
+    BoardTest.bad(() -> Scenario.header(h));

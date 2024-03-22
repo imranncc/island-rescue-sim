@@ -1,0 +1,13 @@
+082  Read a bounded coast and closing clock from one line
+
+Result    PASS
+Check     ScenarioTest.check82
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Accept a weighted rectangle and reject a wrong version, zero capacity and 65 cells.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.

@@ -149,3 +149,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 079 | [Report each household’s margin at the shared return](decisions/079.md) | [Evidence](evidence/079.txt) | [Verification](verification/079.txt) |
 | 080 | [Keep losses visible in paired policy comparisons](decisions/080.md) | [Evidence](evidence/080.txt) | [Verification](verification/080.txt) |
 | 081 | [Enumerate a reproducible family of small corridor dilemmas](decisions/081.md) | [Evidence](evidence/081.txt) | [Verification](verification/081.txt) |
+
+## Scenario exchange
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 082 | [Read a bounded coast and closing clock from one line](decisions/082.md) | [Evidence](evidence/082.txt) | [Verification](verification/082.txt) |
