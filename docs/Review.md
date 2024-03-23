@@ -155,3 +155,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 082 | [Read a bounded coast and closing clock from one line](decisions/082.md) | [Evidence](evidence/082.txt) | [Verification](verification/082.txt) |
+| 083 | [Parse household and crossing records with explicit limits](decisions/083.md) | [Evidence](evidence/083.txt) | [Verification](verification/083.txt) |

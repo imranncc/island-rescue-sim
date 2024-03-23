@@ -1,0 +1,13 @@
+083  Parse household and crossing records with explicit limits
+
+Result    PASS
+Check     ScenarioTest.check83
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Read a shared gate and traveler tile. Reject missing parties, duplicate gates and unknown rows.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.
