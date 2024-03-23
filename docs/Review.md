@@ -158,3 +158,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 083 | [Parse household and crossing records with explicit limits](decisions/083.md) | [Evidence](evidence/083.txt) | [Verification](verification/083.txt) |
 | 084 | [Export a portable scenario in deterministic order](decisions/084.md) | [Evidence](evidence/084.txt) | [Verification](verification/084.txt) |
 | 085 | [Publish a checkable comparison table for a lost rescue](decisions/085.md) | [Evidence](evidence/085.txt) | [Verification](verification/085.txt) |
+| 086 | [Show exactly where a return waited for the tide](decisions/086.md) | [Evidence](evidence/086.txt) | [Verification](verification/086.txt) |

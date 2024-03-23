@@ -6,6 +6,7 @@ class ScenarioTest {
         check83();
         check84();
         check85();
+        check86();
     }
 
     static void check82() throws Exception {
@@ -32,5 +33,11 @@ class ScenarioTest {
     static void check85() throws Exception {
         var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma.txt")));
         assert Scenario.comparison(r).equals(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma-expected.txt")));
+    }
+
+    static void check86() throws Exception {
+        var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt")));
+        assert Scenario.itinerary(r,new Planner(r).best()).equals(
+                java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel-expected.txt")));
     }
 }

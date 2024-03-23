@@ -1,0 +1,15 @@
+086  Show exactly where a return waited for the tide
+
+Expected behavior
+Match the two-tick pause at tile two and a return at seven.
+
+Failure under test
+A summary can move the wait to the closed tile.
+
+Regression source
+tests/ScenarioTest.java  check86()
+
+Test excerpt
+var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt")));
+assert Scenario.itinerary(r,new Planner(r).best()).equals(
+        java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel-expected.txt")));

@@ -62,4 +62,28 @@ final class Scenario {
         }
         return List.copyOf(lines);
     }
+
+    static List<String> itinerary(Relief r,Relief.Plan plan) {
+        r.audit(plan);
+        var lines=new ArrayList<String>();
+        for (var run : plan.trips()) {
+            lines.add("leave "+run.start());
+            for (var stop : run.stops()) {
+                legs(lines,stop.path(),r.tides);
+                lines.add("help "+stop.id()+" "+stop.ready());
+            }
+            legs(lines,run.back(),r.tides);
+            lines.add("home "+run.end()+" "+run.people());
+        }
+        lines.add("safe "+plan.safe()+" finish "+plan.end());
+        return List.copyOf(lines);
+    }
+
+    private static void legs(List<String> rows,Tides.Route path,Tides tides) {
+        for (var leg : path.legs()) {
+            int pause=leg.elapsed()-tides.coast.entry(leg.to());
+            if (pause>0) rows.add("wait "+leg.from()+" "+pause);
+            rows.add("reach "+leg.to()+" "+leg.arrive());
+        }
+    }
 }

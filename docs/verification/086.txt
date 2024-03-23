@@ -1,0 +1,13 @@
+086  Show exactly where a return waited for the tide
+
+Result    PASS
+Check     ScenarioTest.check86
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Match the two-tick pause at tile two and a return at seven.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.

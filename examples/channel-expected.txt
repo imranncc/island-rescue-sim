@@ -1,0 +1,9 @@
+leave 0
+reach 1 1
+reach 2 2
+help 0 3
+wait 2 2
+reach 1 6
+reach 0 7
+home 7 2
+safe 2 finish 7
