@@ -1,0 +1,17 @@
+087  Run scenario comparisons from bounded standard input
+
+Expected behavior
+Reject 4097 bytes and return a zero-person plan for an empty shore.
+
+Failure under test
+Oversized data or an unknown mode can otherwise yield a partial report.
+
+Regression source
+tests/ScenarioTest.java  check87()
+
+Test excerpt
+var r=Scenario.read(new java.io.ByteArrayInputStream("COAST1 C 1 0\r\n".getBytes()));
+assert Scenario.execute("plan",r).equals(List.of("safe 0 finish 0"));
+BoardTest.bad(() -> Scenario.execute("run",r));
+try { Scenario.read(new java.io.ByteArrayInputStream(new byte[4097])); throw new AssertionError(); }
+catch (IllegalArgumentException expected) {}

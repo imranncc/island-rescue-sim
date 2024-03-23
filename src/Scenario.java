@@ -86,4 +86,30 @@ final class Scenario {
             rows.add("reach "+leg.to()+" "+leg.arrive());
         }
     }
+
+    static Relief read(java.io.InputStream stream) throws java.io.IOException {
+        byte[] data=stream.readNBytes(4097);
+        if (data.length>4096) throw new IllegalArgumentException("size");
+        return parse(TripFile.read(new java.io.ByteArrayInputStream(data)));
+    }
+
+    static List<String> execute(String mode,Relief r) {
+        return switch (mode) {
+            case "compare" -> comparison(r);
+            case "plan" -> itinerary(r,new Planner(r).best());
+            case "normalize" -> encode(r);
+            default -> throw new IllegalArgumentException("mode");
+        };
+    }
+
+    public static void main(String[] args) {
+        try {
+            if (args.length!=1) throw new IllegalArgumentException("usage");
+            execute(args[0],read(System.in)).forEach(System.out::println);
+            if (System.out.checkError()) System.exit(3);
+        } catch (IllegalArgumentException | java.io.IOException e) {
+            System.err.println("Check scenario format, limits and mode.");
+            System.exit(2);
+        }
+    }
 }

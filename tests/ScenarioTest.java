@@ -7,6 +7,7 @@ class ScenarioTest {
         check84();
         check85();
         check86();
+        check87();
     }
 
     static void check82() throws Exception {
@@ -39,5 +40,13 @@ class ScenarioTest {
         var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt")));
         assert Scenario.itinerary(r,new Planner(r).best()).equals(
                 java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel-expected.txt")));
+    }
+
+    static void check87() throws Exception {
+        var r=Scenario.read(new java.io.ByteArrayInputStream("COAST1 C 1 0\r\n".getBytes()));
+        assert Scenario.execute("plan",r).equals(List.of("safe 0 finish 0"));
+        BoardTest.bad(() -> Scenario.execute("run",r));
+        try { Scenario.read(new java.io.ByteArrayInputStream(new byte[4097])); throw new AssertionError(); }
+        catch (IllegalArgumentException expected) {}
     }
 }

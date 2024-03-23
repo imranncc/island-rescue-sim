@@ -1,0 +1,13 @@
+087  Run scenario comparisons from bounded standard input
+
+Result    PASS
+Check     ScenarioTest.check87
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Reject 4097 bytes and return a zero-person plan for an empty shore.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.
