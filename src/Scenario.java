@@ -51,4 +51,15 @@ final class Scenario {
                 lines.add("gate "+id+" "+w.period()+" "+w.start()+" "+w.length()));
         return List.copyOf(lines);
     }
+
+    static List<String> comparison(Relief r) {
+        var lines=new ArrayList<String>();
+        lines.add("policy safe groups finish walk wait help gap");
+        for (var row : Study.compare(r)) {
+            var s=row.score();
+            lines.add(row.policy()+" "+s.safe()+" "+s.households()+" "+s.end()+" "
+                    +s.walking()+" "+s.waiting()+" "+s.helping()+" "+row.gap());
+        }
+        return List.copyOf(lines);
+    }
 }

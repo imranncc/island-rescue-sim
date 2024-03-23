@@ -1,0 +1,14 @@
+085  Publish a checkable comparison table for a lost rescue
+
+Expected behavior
+Match all five hand-calculated outcomes for the four-tick dilemma.
+
+Failure under test
+Reporting only the winning policy hides the near-first mistake.
+
+Regression source
+tests/ScenarioTest.java  check85()
+
+Test excerpt
+var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma.txt")));
+assert Scenario.comparison(r).equals(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma-expected.txt")));

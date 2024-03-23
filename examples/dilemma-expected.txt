@@ -1,0 +1,6 @@
+policy safe groups finish walk wait help gap
+FIRST_HOME 1 1 2 2 0 0 2
+DUE 3 1 4 4 0 0 0
+LARGEST 3 1 4 4 0 0 0
+PACK 1 1 2 2 0 0 2
+EXACT 3 1 4 4 0 0 0

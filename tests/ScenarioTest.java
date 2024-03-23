@@ -5,6 +5,7 @@ class ScenarioTest {
         check82();
         check83();
         check84();
+        check85();
     }
 
     static void check82() throws Exception {
@@ -26,5 +27,10 @@ class ScenarioTest {
         var canonical=Scenario.encode(Scenario.parse(rows));
         assert canonical.get(0).contains("/.?") && canonical.get(1).equals(rows.get(1));
         assert canonical.get(3).equals(rows.get(4)) && Scenario.encode(Scenario.parse(canonical)).equals(canonical);
+    }
+
+    static void check85() throws Exception {
+        var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma.txt")));
+        assert Scenario.comparison(r).equals(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/dilemma-expected.txt")));
     }
 }
