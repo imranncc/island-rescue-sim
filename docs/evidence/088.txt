@@ -1,0 +1,19 @@
+088  Verify the scenario command rejects private or malformed text
+
+Expected behavior
+Reject four invalid streams with a fixed diagnostic, empty output and exit two.
+
+Failure under test
+A parser exception can leak the input or appear as a successful empty report.
+
+Regression source
+tests/ScenarioTest.java  check88()
+
+Test excerpt
+for (String data : List.of("","COAST1 C? 1 0\n","COAST1 C 1 2\nprivate-line","x".repeat(4097))) {
+    var p = new ProcessBuilder(java.nio.file.Path.of(System.getProperty("java.home"),"bin","java").toString(),
+            "-cp",System.getProperty("java.class.path"),"Scenario","compare").start();
+    try (var out=p.getOutputStream()) { out.write(data.getBytes()); }
+    assert p.waitFor()==2 && p.getInputStream().readAllBytes().length==0;
+    assert new String(p.getErrorStream().readAllBytes()).strip().equals("Check scenario format, limits and mode.");
+}

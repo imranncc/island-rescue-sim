@@ -1,0 +1,13 @@
+088  Verify the scenario command rejects private or malformed text
+
+Result    PASS
+Check     ScenarioTest.check88
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Reject four invalid streams with a fixed diagnostic, empty output and exit two.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.

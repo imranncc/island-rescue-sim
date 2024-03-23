@@ -8,6 +8,7 @@ class ScenarioTest {
         check85();
         check86();
         check87();
+        check88();
     }
 
     static void check82() throws Exception {
@@ -48,5 +49,15 @@ class ScenarioTest {
         BoardTest.bad(() -> Scenario.execute("run",r));
         try { Scenario.read(new java.io.ByteArrayInputStream(new byte[4097])); throw new AssertionError(); }
         catch (IllegalArgumentException expected) {}
+    }
+
+    static void check88() throws Exception {
+        for (String data : List.of("","COAST1 C? 1 0\n","COAST1 C 1 2\nprivate-line","x".repeat(4097))) {
+            var p = new ProcessBuilder(java.nio.file.Path.of(System.getProperty("java.home"),"bin","java").toString(),
+                    "-cp",System.getProperty("java.class.path"),"Scenario","compare").start();
+            try (var out=p.getOutputStream()) { out.write(data.getBytes()); }
+            assert p.waitFor()==2 && p.getInputStream().readAllBytes().length==0;
+            assert new String(p.getErrorStream().readAllBytes()).strip().equals("Check scenario format, limits and mode.");
+        }
     }
 }
