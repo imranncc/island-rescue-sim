@@ -4,6 +4,7 @@ class ScenarioTest {
     public static void main(String[] args) throws Exception {
         check82();
         check83();
+        check84();
     }
 
     static void check82() throws Exception {
@@ -18,5 +19,12 @@ class ScenarioTest {
         BoardTest.bad(() -> Scenario.parse(List.of(lines.get(0))));
         BoardTest.bad(() -> Scenario.parse(List.of(lines.get(0),lines.get(1),lines.get(2),lines.get(2))));
         BoardTest.bad(() -> Scenario.parse(List.of("COAST1 C 1 0","boat 0 1 0 1")));
+    }
+
+    static void check84() throws Exception {
+        var rows=List.of("COAST1 C2?/1?. 2 9","party 4 1 0 8","party 2 1 0 8","gate 5 4 0 2","gate 1 3 2 1");
+        var canonical=Scenario.encode(Scenario.parse(rows));
+        assert canonical.get(0).contains("/.?") && canonical.get(1).equals(rows.get(1));
+        assert canonical.get(3).equals(rows.get(4)) && Scenario.encode(Scenario.parse(canonical)).equals(canonical);
     }
 }

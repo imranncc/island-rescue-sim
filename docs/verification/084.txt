@@ -1,0 +1,13 @@
+084  Export a portable scenario in deterministic order
+
+Result    PASS
+Check     ScenarioTest.check84
+Runtime   JDK 21 with Java 17 target
+Suite     34 test programs passed with assertions enabled
+
+Verified condition
+Round-trip weighted land and reversed gates while retaining household order.
+
+Reproduce from the project root
+./check.sh
+Look for passed ScenarioTest.

@@ -32,4 +32,23 @@ final class Scenario {
         if (groups.size()>6) throw new IllegalArgumentException("roster");
         return new Relief(new Tides(h.coast,gates),groups,h.seats,h.closing);
     }
+
+    static List<String> encode(Relief r) {
+        var coast=r.tides.coast;
+        var board=coast.board;
+        if (board.size>64 || r.parties.size()>6) throw new IllegalArgumentException("size");
+        StringBuilder grid=new StringBuilder();
+        for (int p=0;p<board.size;p++) {
+            if (p>0 && p%board.width==0) grid.append('/');
+            char c=board.tile(p);
+            if (c=='.' && coast.entry(p)>1) c=(char)('0'+coast.entry(p));
+            grid.append(c);
+        }
+        List<String> lines=new ArrayList<>();
+        lines.add("COAST1 "+grid+" "+r.seats+" "+r.closing);
+        for (var p : r.parties) lines.add("party "+p.tile()+" "+p.people()+" "+p.help()+" "+p.due());
+        new TreeMap<>(r.tides.gates).forEach((id,w) ->
+                lines.add("gate "+id+" "+w.period()+" "+w.start()+" "+w.length()));
+        return List.copyOf(lines);
+    }
 }
