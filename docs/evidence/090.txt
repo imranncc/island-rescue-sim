@@ -1,0 +1,21 @@
+090  Run a mirrored explorer on the same hidden island
+
+Expected behavior
+Reverse wins on one fork and loses on its mirror. Default replay remains unchanged.
+
+Failure under test
+A global tie setting can leak between runs or peek at hidden passengers.
+
+Regression source
+tests/DiscoveryTest.java  check90()
+
+Test excerpt
+for (String row : List.of("?C.",".C?")) {
+    var b=new Board(row);
+    var normal=Mission.run(b,2,i -> false);
+    var other=Mission.explore(b,2,i -> false,Rules.CLASSIC,true);
+    assert other.last().safe()==(row.startsWith("?") ? 1 : 0);
+    assert normal.last().safe()+other.last().safe()==1;
+    assert Mission.run(b,2,i -> false).equals(normal);
+    Ledger.check(b,2,Rules.CLASSIC,other);
+}

@@ -29,7 +29,11 @@ final class Mission {
     }
 
     static Result run(Board board, int budget, IntPredicate missing, Rules rules) {
-        return new Mission(board,budget,rules).search(missing);
+        return explore(board,budget,missing,rules,false);
+    }
+
+    static Result explore(Board board, int budget, IntPredicate missing, Rules rules, boolean reverse) {
+        return new Mission(board,budget,rules).search(missing,reverse);
     }
 
     private void log(String kind) {
@@ -57,7 +61,7 @@ final class Mission {
         return new Result(reason,survey.count(),List.copyOf(events));
     }
 
-    private Result search(IntPredicate missing) {
+    private Result search(IntPredicate missing, boolean reverse) {
         int attempt = 0;
         while (true) {
             var home = new Routes(board,survey,position).path(board.camp);
@@ -76,7 +80,7 @@ final class Mission {
                 aboard = 0;
                 log("DROP");
             }
-            Choice choice = Choice.next(board,survey,position,left,rules);
+            Choice choice = Choice.next(board,survey,position,left,rules,reverse);
             if (!choice.reason().equals("SEARCH")) return finish(choice.reason(),choice.steps());
             walk(choice.steps());
         }

@@ -1,0 +1,13 @@
+090  Run a mirrored explorer on the same hidden island
+
+Result    PASS
+Check     DiscoveryTest.check90
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Reverse wins on one fork and loses on its mirror. Default replay remains unchanged.
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.

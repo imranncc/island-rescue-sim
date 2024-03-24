@@ -6,8 +6,12 @@ record Choice(String reason, List<Integer> steps) {
     }
 
     static Choice next(Board board, Survey survey, int here, int left, Rules rules) {
+        return next(board,survey,here,left,rules,false);
+    }
+
+    static Choice next(Board board, Survey survey, int here, int left, Rules rules, boolean reverse) {
         Routes home = new Routes(board,survey,board.camp);
-        Routes out = new Routes(board,survey,here);
+        Routes out = new Routes(board,survey,here,reverse);
         boolean pending = false;
         for (int q : out.order()) {
             if (!survey.frontier(q)) continue;
