@@ -161,3 +161,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 086 | [Show exactly where a return waited for the tide](decisions/086.md) | [Evidence](evidence/086.txt) | [Verification](verification/086.txt) |
 | 087 | [Run scenario comparisons from bounded standard input](decisions/087.md) | [Evidence](evidence/087.txt) | [Verification](verification/087.txt) |
 | 088 | [Verify the scenario command rejects private or malformed text](decisions/088.md) | [Evidence](evidence/088.txt) | [Verification](verification/088.txt) |
+
+## Discovery under uncertainty
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 089 | [Reverse frontier ties without changing shortest distances](decisions/089.md) | [Evidence](evidence/089.txt) | [Verification](verification/089.txt) |

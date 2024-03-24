@@ -5,6 +5,10 @@ final class Routes {
     private final Map<Integer,Integer> distance = new HashMap<>();
 
     Routes(Board board, Survey survey, int start) {
+        this(board,survey,start,false);
+    }
+
+    Routes(Board board, Survey survey, int start, boolean reverse) {
         if (!survey.open(start)) throw new IllegalArgumentException("start");
         var queue = new ArrayDeque<Integer>();
         parent.put(start, start);
@@ -12,7 +16,9 @@ final class Routes {
         queue.add(start);
         while (!queue.isEmpty()) {
             int p = queue.remove();
-            for (int q : board.neighbors(p)) {
+            var neighbors = board.neighbors(p);
+            if (reverse) Collections.reverse(neighbors);
+            for (int q : neighbors) {
                 if (!survey.open(q) || parent.containsKey(q)) continue;
                 parent.put(q, p);
                 distance.put(q, distance.get(p) + 1);

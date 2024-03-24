@@ -1,0 +1,13 @@
+089  Reverse frontier ties without changing shortest distances
+
+Result    PASS
+Check     DiscoveryTest.check89
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Reverse the chosen path around a square while retaining all distances.
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.
