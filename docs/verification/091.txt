@@ -1,0 +1,13 @@
+091  Locate the first changed event in paired exploration runs
+
+Result    PASS
+Check     DiscoveryTest.check91
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Equal rescues diverge on event two. Identical single paths report zero.
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.

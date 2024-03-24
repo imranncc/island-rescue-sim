@@ -168,3 +168,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | --- | --- | --- | --- |
 | 089 | [Reverse frontier ties without changing shortest distances](decisions/089.md) | [Evidence](evidence/089.txt) | [Verification](verification/089.txt) |
 | 090 | [Run a mirrored explorer on the same hidden island](decisions/090.md) | [Evidence](evidence/090.txt) | [Verification](verification/090.txt) |
+| 091 | [Locate the first changed event in paired exploration runs](decisions/091.md) | [Evidence](evidence/091.txt) | [Verification](verification/091.txt) |

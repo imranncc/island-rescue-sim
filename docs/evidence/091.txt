@@ -1,0 +1,14 @@
+091  Locate the first changed event in paired exploration runs
+
+Expected behavior
+Equal rescues diverge on event two. Identical single paths report zero.
+
+Failure under test
+A tie in final scores can hide completely different visits.
+
+Regression source
+tests/DiscoveryTest.java  check91()
+
+Test excerpt
+assert Discovery.compare(TripFile.ticket("SHOAL1 ?C? 2 - 0,0,1")).equals(new Discovery.Pair(1,1,2));
+assert Discovery.compare(TripFile.ticket("SHOAL1 C? 3 2 0,0,1")).diverged()==0;

@@ -4,6 +4,7 @@ class DiscoveryTest {
     public static void main(String[] args) throws Exception {
         check89();
         check90();
+        check91();
     }
 
     static void check89() throws Exception {
@@ -26,5 +27,10 @@ class DiscoveryTest {
             assert Mission.run(b,2,i -> false).equals(normal);
             Ledger.check(b,2,Rules.CLASSIC,other);
         }
+    }
+
+    static void check91() throws Exception {
+        assert Discovery.compare(TripFile.ticket("SHOAL1 ?C? 2 - 0,0,1")).equals(new Discovery.Pair(1,1,2));
+        assert Discovery.compare(TripFile.ticket("SHOAL1 C? 3 2 0,0,1")).diverged()==0;
     }
 }
