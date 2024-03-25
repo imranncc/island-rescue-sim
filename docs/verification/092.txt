@@ -1,0 +1,16 @@
+092  Count wins and divergent traces on a fixed hidden-map sample
+
+Result    PASS
+Check     DiscoveryTest.check92
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Count all 64 cases and verify that immediate faults remove every difference.
+
+Measured output
+Census[forwardWins=19, reverseWins=14, equal=31, changed=64]
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.

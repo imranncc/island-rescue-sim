@@ -1,0 +1,16 @@
+092  Count wins and divergent traces on a fixed hidden-map sample
+
+Expected behavior
+Count all 64 cases and verify that immediate faults remove every difference.
+
+Failure under test
+Reporting only different outcomes exaggerates the effect of the ordering rule.
+
+Regression source
+tests/DiscoveryTest.java  check92()
+
+Test excerpt
+var c=Discovery.census(14,"-",new Rules(1,1,2));
+assert c.forwardWins()+c.reverseWins()+c.equal()==64 && c.changed()>0;
+assert Discovery.census(14,"1,2",Rules.CLASSIC).equals(new Discovery.Census(0,0,64,0));
+System.out.println(c);

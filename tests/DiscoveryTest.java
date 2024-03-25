@@ -5,6 +5,7 @@ class DiscoveryTest {
         check89();
         check90();
         check91();
+        check92();
     }
 
     static void check89() throws Exception {
@@ -32,5 +33,12 @@ class DiscoveryTest {
     static void check91() throws Exception {
         assert Discovery.compare(TripFile.ticket("SHOAL1 ?C? 2 - 0,0,1")).equals(new Discovery.Pair(1,1,2));
         assert Discovery.compare(TripFile.ticket("SHOAL1 C? 3 2 0,0,1")).diverged()==0;
+    }
+
+    static void check92() throws Exception {
+        var c=Discovery.census(14,"-",new Rules(1,1,2));
+        assert c.forwardWins()+c.reverseWins()+c.equal()==64 && c.changed()>0;
+        assert Discovery.census(14,"1,2",Rules.CLASSIC).equals(new Discovery.Census(0,0,64,0));
+        System.out.println(c);
     }
 }
