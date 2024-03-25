@@ -6,6 +6,7 @@ class DiscoveryTest {
         check90();
         check91();
         check92();
+        check93();
     }
 
     static void check89() throws Exception {
@@ -40,5 +41,12 @@ class DiscoveryTest {
         assert c.forwardWins()+c.reverseWins()+c.equal()==64 && c.changed()>0;
         assert Discovery.census(14,"1,2",Rules.CLASSIC).equals(new Discovery.Census(0,0,64,0));
         System.out.println(c);
+    }
+
+    static void check93() throws Exception {
+        var rows=Discovery.interruptions(TripFile.ticket("SHOAL1 C?? 11 - 1,2,1"));
+        assert rows.size()==3 && rows.get(0).lost()==2;
+        assert rows.get(2).equals(new Discovery.Loss(3,1,1,"LIMIT"));
+        assert rows.get(0).reason().equals("FAULT");
     }
 }

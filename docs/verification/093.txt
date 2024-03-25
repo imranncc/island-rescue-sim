@@ -1,0 +1,13 @@
+093  Move a two-attempt outage through every observed pickup
+
+Result    PASS
+Check     DiscoveryTest.check93
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Late failure preserves one rescue and a paid retry can end in LIMIT instead of FAULT.
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.

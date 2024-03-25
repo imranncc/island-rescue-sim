@@ -1,0 +1,16 @@
+093  Move a two-attempt outage through every observed pickup
+
+Expected behavior
+Late failure preserves one rescue and a paid retry can end in LIMIT instead of FAULT.
+
+Failure under test
+Testing only a first-attempt failure overlooks passengers already delivered.
+
+Regression source
+tests/DiscoveryTest.java  check93()
+
+Test excerpt
+var rows=Discovery.interruptions(TripFile.ticket("SHOAL1 C?? 11 - 1,2,1"));
+assert rows.size()==3 && rows.get(0).lost()==2;
+assert rows.get(2).equals(new Discovery.Loss(3,1,1,"LIMIT"));
+assert rows.get(0).reason().equals("FAULT");

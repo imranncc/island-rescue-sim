@@ -33,4 +33,19 @@ final class Discovery {
         }
         return new Census(forward,reverse,equal,changed);
     }
+
+    record Loss(int firstMiss,int safe,int lost,String reason) {}
+
+    static List<Loss> interruptions(TripFile.Ticket t) {
+        if (!t.misses().equals("-") || t.board().size>64) throw new IllegalArgumentException("baseline");
+        var normal=Mission.run(t.board(),t.budget(),i -> false,t.rules());
+        var rows=new ArrayList<Loss>();
+        for (int i=1;i<=normal.surveyed();i++) {
+            final int start=i;
+            var trip=Mission.run(t.board(),t.budget(),n -> n==start || n==start+1,t.rules());
+            Ledger.check(t.board(),t.budget(),t.rules(),trip);
+            rows.add(new Loss(i,trip.last().safe(),normal.last().safe()-trip.last().safe(),trip.reason()));
+        }
+        return List.copyOf(rows);
+    }
 }

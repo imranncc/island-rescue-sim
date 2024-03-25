@@ -170,3 +170,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 090 | [Run a mirrored explorer on the same hidden island](decisions/090.md) | [Evidence](evidence/090.txt) | [Verification](verification/090.txt) |
 | 091 | [Locate the first changed event in paired exploration runs](decisions/091.md) | [Evidence](evidence/091.txt) | [Verification](verification/091.txt) |
 | 092 | [Count wins and divergent traces on a fixed hidden-map sample](decisions/092.md) | [Evidence](evidence/092.txt) | [Verification](verification/092.txt) |
+| 093 | [Move a two-attempt outage through every observed pickup](decisions/093.md) | [Evidence](evidence/093.txt) | [Verification](verification/093.txt) |
