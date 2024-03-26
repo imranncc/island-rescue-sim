@@ -1,0 +1,19 @@
+094  Measure how often both tie orders miss an informed rescue
+
+Expected behavior
+Check both upper bounds and balance mirrored wins at every budget through eight.
+
+Failure under test
+Choosing the better of two rules after seeing results can be mistaken for an online policy.
+
+Regression source
+tests/DiscoveryTest.java  check94()
+
+Test excerpt
+for (int budget=0;budget<=8;budget++) {
+    var rows=Discovery.censusForks(budget);
+    assert rows.size()==81;
+    assert rows.stream().allMatch(g -> Math.max(g.forward(),g.reverse())<=g.informed());
+    assert rows.stream().filter(g -> g.forward()>g.reverse()).count()
+            == rows.stream().filter(g -> g.reverse()>g.forward()).count();
+}

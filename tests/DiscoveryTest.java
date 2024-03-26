@@ -7,6 +7,7 @@ class DiscoveryTest {
         check91();
         check92();
         check93();
+        check94();
     }
 
     static void check89() throws Exception {
@@ -48,5 +49,15 @@ class DiscoveryTest {
         assert rows.size()==3 && rows.get(0).lost()==2;
         assert rows.get(2).equals(new Discovery.Loss(3,1,1,"LIMIT"));
         assert rows.get(0).reason().equals("FAULT");
+    }
+
+    static void check94() throws Exception {
+        for (int budget=0;budget<=8;budget++) {
+            var rows=Discovery.censusForks(budget);
+            assert rows.size()==81;
+            assert rows.stream().allMatch(g -> Math.max(g.forward(),g.reverse())<=g.informed());
+            assert rows.stream().filter(g -> g.forward()>g.reverse()).count()
+                    == rows.stream().filter(g -> g.reverse()>g.forward()).count();
+        }
     }
 }

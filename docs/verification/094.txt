@@ -1,0 +1,13 @@
+094  Measure how often both tie orders miss an informed rescue
+
+Result    PASS
+Check     DiscoveryTest.check94
+Runtime   JDK 21 with Java 17 target
+Suite     35 test programs passed with assertions enabled
+
+Verified condition
+Check both upper bounds and balance mirrored wins at every budget through eight.
+
+Reproduce from the project root
+./check.sh
+Look for passed DiscoveryTest.

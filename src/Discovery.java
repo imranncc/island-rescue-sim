@@ -48,4 +48,22 @@ final class Discovery {
         }
         return List.copyOf(rows);
     }
+
+    record Gap(String grid,int forward,int reverse,int informed) {}
+
+    static List<Gap> censusForks(int moves) {
+        List<Gap> result=new ArrayList<>();
+        for (int n=0;n<81;n++) {
+            char[] row="..C..".toCharArray();
+            int code=n;
+            for (int x : new int[]{0,1,3,4}) {
+                row[x]=".#?".charAt(code%3);
+                code/=3;
+            }
+            Board b=new Board(new String(row));
+            var pair=compare(new TripFile.Ticket(b,moves,Rules.CLASSIC,"-"));
+            result.add(new Gap(new String(row),pair.forward,pair.reverse,Hindsight.best(b,moves)));
+        }
+        return List.copyOf(result);
+    }
 }
