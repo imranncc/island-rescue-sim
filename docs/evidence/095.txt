@@ -1,0 +1,15 @@
+095  Export the first packing loss as a replayable scenario
+
+Expected behavior
+Rebuild case six and confirm one fewer person home with the packing rule.
+
+Failure under test
+An index alone becomes meaningless if the loops change.
+
+Regression source
+tests/LabTest.java  check95()
+
+Test excerpt
+var rows=Lab.policy();
+assert rows.subList(4,7).equals(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/first-loss.txt")));
+assert Study.paired(List.of(Scenario.parse(rows.subList(4,7)))).largestLoss()==1;

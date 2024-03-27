@@ -1,0 +1,13 @@
+095  Export the first packing loss as a replayable scenario
+
+Result    PASS
+Check     LabTest.check95
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Rebuild case six and confirm one fewer person home with the packing rule.
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.

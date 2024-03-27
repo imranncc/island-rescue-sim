@@ -172,3 +172,9 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 092 | [Count wins and divergent traces on a fixed hidden-map sample](decisions/092.md) | [Evidence](evidence/092.txt) | [Verification](verification/092.txt) |
 | 093 | [Move a two-attempt outage through every observed pickup](decisions/093.md) | [Evidence](evidence/093.txt) | [Verification](verification/093.txt) |
 | 094 | [Measure how often both tie orders miss an informed rescue](decisions/094.md) | [Evidence](evidence/094.txt) | [Verification](verification/094.txt) |
+
+## Reviewer experiments
+
+| ID | Decision | Fixture | Result |
+| --- | --- | --- | --- |
+| 095 | [Export the first packing loss as a replayable scenario](decisions/095.md) | [Evidence](evidence/095.txt) | [Verification](verification/095.txt) |
