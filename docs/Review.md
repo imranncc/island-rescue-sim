@@ -178,3 +178,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | ID | Decision | Fixture | Result |
 | --- | --- | --- | --- |
 | 095 | [Export the first packing loss as a replayable scenario](decisions/095.md) | [Evidence](evidence/095.txt) | [Verification](verification/095.txt) |
+| 096 | [Contrast hidden-map sensitivity with full information](decisions/096.md) | [Evidence](evidence/096.txt) | [Verification](verification/096.txt) |

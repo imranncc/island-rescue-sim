@@ -1,0 +1,15 @@
+096  Contrast hidden-map sensitivity with full information
+
+Expected behavior
+Verify the zero and eight move endpoints and all nine budgets.
+
+Failure under test
+A high divergence count can be mistaken for missed rescues.
+
+Regression source
+tests/LabTest.java  check96()
+
+Test excerpt
+var rows=Lab.explore();
+assert rows.size()==11 && rows.get(2).equals("0 0 81") && rows.get(10).equals("8 0 81");
+System.out.println(rows);

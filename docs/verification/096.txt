@@ -1,0 +1,16 @@
+096  Contrast hidden-map sensitivity with full information
+
+Result    PASS
+Check     LabTest.check96
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Verify the zero and eight move endpoints and all nine budgets.
+
+Measured output
+[forward 19 reverse 14 ties 31 diverged 64, moves both_below_informed total, 0 0 81, 1 0 81, 2 0 81, 3 0 81, 4 1 81, 5 1 81, 6 0 81, 7 0 81, 8 0 81]
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.
