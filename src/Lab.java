@@ -30,4 +30,21 @@ final class Lab {
         }
         return List.copyOf(output);
     }
+
+    static List<String> constraints(Relief r) {
+        var out=new ArrayList<String>();
+        var planner=new Planner(r);
+        out.add("household status latest_start");
+        for (int i=0;i<r.parties.size();i++) {
+            var p=r.parties.get(i);
+            var latest=p.people()>r.seats ? OptionalInt.empty() :
+                    r.tides.latest(p.tile(),p.help(),Math.min(p.due(),r.closing));
+            out.add(i+" "+r.status(i,0)+" "+latest.orElse(-1));
+        }
+        out.add("finish safe");
+        for (var point : planner.frontier()) out.add(point.end()+" "+point.safe());
+        out.add("in every maximum "+planner.unavoidable());
+        out.add("slack "+Study.margins(r,planner.best()));
+        return List.copyOf(out);
+    }
 }

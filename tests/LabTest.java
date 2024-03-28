@@ -4,6 +4,7 @@ class LabTest {
     public static void main(String[] args) throws Exception {
         check95();
         check96();
+        check97();
     }
 
     static void check95() throws Exception {
@@ -16,5 +17,12 @@ class LabTest {
         var rows=Lab.explore();
         assert rows.size()==11 && rows.get(2).equals("0 0 81") && rows.get(10).equals("8 0 81");
         System.out.println(rows);
+    }
+
+    static void check97() throws Exception {
+        var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/isolated.txt")));
+        var rows=Lab.constraints(r);
+        assert rows.subList(1,5).equals(List.of("0 ELIGIBLE 0","1 TOO_LARGE -1","2 TOO_LATE -1","3 CUT_OFF -1"));
+        assert rows.contains("in every maximum [0]");
     }
 }

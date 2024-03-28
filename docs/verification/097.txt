@@ -1,0 +1,13 @@
+097  Explain unmet demand beside the best schedule
+
+Result    PASS
+Check     LabTest.check97
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Show distinct failure reasons and the last start for the only feasible group.
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.

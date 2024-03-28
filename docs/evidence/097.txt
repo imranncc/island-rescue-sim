@@ -1,0 +1,16 @@
+097  Explain unmet demand beside the best schedule
+
+Expected behavior
+Show distinct failure reasons and the last start for the only feasible group.
+
+Failure under test
+A party excluded by capacity can be mistaken for an unreachable island.
+
+Regression source
+tests/LabTest.java  check97()
+
+Test excerpt
+var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/isolated.txt")));
+var rows=Lab.constraints(r);
+assert rows.subList(1,5).equals(List.of("0 ELIGIBLE 0","1 TOO_LARGE -1","2 TOO_LATE -1","3 CUT_OFF -1"));
+assert rows.contains("in every maximum [0]");
