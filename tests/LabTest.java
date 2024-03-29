@@ -5,6 +5,7 @@ class LabTest {
         check95();
         check96();
         check97();
+        check98();
     }
 
     static void check95() throws Exception {
@@ -24,5 +25,11 @@ class LabTest {
         var rows=Lab.constraints(r);
         assert rows.subList(1,5).equals(List.of("0 ELIGIBLE 0","1 TOO_LARGE -1","2 TOO_LATE -1","3 CUT_OFF -1"));
         assert rows.contains("in every maximum [0]");
+    }
+
+    static void check98() throws Exception {
+        var rows=Lab.stress(Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt"))));
+        assert rows.contains("Impact[tile=1, lost=2, extraTime=-7]");
+        assert rows.stream().filter(s -> s.startsWith("Capacity")).count()==2;
     }
 }

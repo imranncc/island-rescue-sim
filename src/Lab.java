@@ -47,4 +47,15 @@ final class Lab {
         out.add("slack "+Study.margins(r,planner.best()));
         return List.copyOf(out);
     }
+
+    static List<String> stress(Relief r) {
+        var out=new ArrayList<String>();
+        out.add("clock shifts 0 through 5");
+        Study.phases(r,6).forEach(p -> out.add(p.toString()));
+        out.add("seat thresholds");
+        Study.capacities(r,20).forEach(p -> out.add(p.toString()));
+        out.add("single closures");
+        Recovery.cuts(r).forEach(p -> out.add(p.toString()));
+        return List.copyOf(out);
+    }
 }

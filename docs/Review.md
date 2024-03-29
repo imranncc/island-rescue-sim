@@ -180,3 +180,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 095 | [Export the first packing loss as a replayable scenario](decisions/095.md) | [Evidence](evidence/095.txt) | [Verification](verification/095.txt) |
 | 096 | [Contrast hidden-map sensitivity with full information](decisions/096.md) | [Evidence](evidence/096.txt) | [Verification](verification/096.txt) |
 | 097 | [Explain unmet demand beside the best schedule](decisions/097.md) | [Evidence](evidence/097.txt) | [Verification](verification/097.txt) |
+| 098 | [Compare clock shifts, seat thresholds and single closures](decisions/098.md) | [Evidence](evidence/098.txt) | [Verification](verification/098.txt) |

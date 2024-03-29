@@ -1,0 +1,15 @@
+098  Compare clock shifts, seat thresholds and single closures
+
+Expected behavior
+Removing the channel loses two people. An extra seat alone cannot help.
+
+Failure under test
+Combining changes can attribute a lost rescue to the wrong constraint.
+
+Regression source
+tests/LabTest.java  check98()
+
+Test excerpt
+var rows=Lab.stress(Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt"))));
+assert rows.contains("Impact[tile=1, lost=2, extraTime=-7]");
+assert rows.stream().filter(s -> s.startsWith("Capacity")).count()==2;

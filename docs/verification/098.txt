@@ -1,0 +1,13 @@
+098  Compare clock shifts, seat thresholds and single closures
+
+Result    PASS
+Check     LabTest.check98
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Removing the channel loses two people. An extra seat alone cannot help.
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.
