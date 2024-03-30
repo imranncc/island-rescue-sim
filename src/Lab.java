@@ -58,4 +58,35 @@ final class Lab {
         Recovery.cuts(r).forEach(p -> out.add(p.toString()));
         return List.copyOf(out);
     }
+
+    static List<String> disruption(Relief original,int count,int tile) {
+        var plan=new Planner(original).best();
+        var closed=Recovery.block(original,Set.of(tile));
+        var after=Recovery.resume(original,closed,plan,count);
+        var without=Recovery.resume(original,original,plan,count);
+        return List.of("before "+after.before().people()+" clock "+after.before().clock(),
+                "remaining "+after.before().waiting(),
+                "unchanged "+without.safe()+" finish "+without.end(),
+                "closed "+after.safe()+" finish "+after.end());
+    }
+
+    static List<String> run(String[] args,java.io.InputStream in) throws java.io.IOException {
+        if (args.length==1 && args[0].equals("policy")) return policy();
+        if (args.length==1 && args[0].equals("explore")) return explore();
+        if (args.length==3 && args[0].equals("close"))
+            return disruption(Scenario.read(in),TripFile.number(args[1],6),TripFile.number(args[2],63));
+        if (args.length==1 && args[0].equals("limits")) return constraints(Scenario.read(in));
+        if (args.length==1 && args[0].equals("stress")) return stress(Scenario.read(in));
+        throw new IllegalArgumentException("mode");
+    }
+
+    public static void main(String[] args) {
+        try {
+            run(args,System.in).forEach(System.out::println);
+            if (System.out.checkError()) System.exit(3);
+        } catch (IllegalArgumentException | java.io.IOException e) {
+            System.err.println("Check the experiment, scenario size and arguments.");
+            System.exit(2);
+        }
+    }
 }

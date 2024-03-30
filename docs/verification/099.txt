@@ -1,0 +1,13 @@
+099  Replay a path closure after the first return
+
+Result    PASS
+Check     LabTest.check99
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Preserve the first rescue after tile two closes. The unchanged case finishes both at six.
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.

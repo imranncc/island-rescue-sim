@@ -1,0 +1,16 @@
+099  Replay a path closure after the first return
+
+Expected behavior
+Preserve the first rescue after tile two closes. The unchanged case finishes both at six.
+
+Failure under test
+A fresh optimum at tick zero erases previously delivered passengers.
+
+Regression source
+tests/LabTest.java  check99()
+
+Test excerpt
+try (var in=java.nio.file.Files.newInputStream(java.nio.file.Path.of("examples/bridge.txt"))) {
+    assert Lab.run(new String[]{"close","1","2"},in).equals(List.of(
+            "before 1 clock 2","remaining [1]","unchanged 2 finish 6","closed 1 finish 2"));
+}

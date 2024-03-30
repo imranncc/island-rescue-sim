@@ -6,6 +6,7 @@ class LabTest {
         check96();
         check97();
         check98();
+        check99();
     }
 
     static void check95() throws Exception {
@@ -31,5 +32,12 @@ class LabTest {
         var rows=Lab.stress(Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt"))));
         assert rows.contains("Impact[tile=1, lost=2, extraTime=-7]");
         assert rows.stream().filter(s -> s.startsWith("Capacity")).count()==2;
+    }
+
+    static void check99() throws Exception {
+        try (var in=java.nio.file.Files.newInputStream(java.nio.file.Path.of("examples/bridge.txt"))) {
+            assert Lab.run(new String[]{"close","1","2"},in).equals(List.of(
+                    "before 1 clock 2","remaining [1]","unchanged 2 finish 6","closed 1 finish 2"));
+        }
     }
 }
