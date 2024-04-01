@@ -182,3 +182,4 @@ Run `./check.sh` from the project root to exercise the current suite. Each named
 | 097 | [Explain unmet demand beside the best schedule](decisions/097.md) | [Evidence](evidence/097.txt) | [Verification](verification/097.txt) |
 | 098 | [Compare clock shifts, seat thresholds and single closures](decisions/098.md) | [Evidence](evidence/098.txt) | [Verification](verification/098.txt) |
 | 099 | [Replay a path closure after the first return](decisions/099.md) | [Evidence](evidence/099.txt) | [Verification](verification/099.txt) |
+| 100 | [Run the public experiments against their saved examples](decisions/100.md) | [Evidence](evidence/100.txt) | [Verification](verification/100.txt) |

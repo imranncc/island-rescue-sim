@@ -1,0 +1,13 @@
+100  Run the public experiments against their saved examples
+
+Result    PASS
+Check     LabTest.check100
+Runtime   JDK 21 with Java 17 target
+Suite     36 test programs passed with assertions enabled
+
+Verified condition
+Match the channel itinerary and check that policy, explore, limits and stress each return a report.
+
+Reproduce from the project root
+./check.sh
+Look for passed LabTest.

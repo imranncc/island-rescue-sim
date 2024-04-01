@@ -20,7 +20,7 @@ Taking the fee at departure would simplify the planner but hide the actual balan
 
 ## Decision 5 · Check both accounting and exact policy
 
-Ledger recomputes balances and reachable paths without Choice or Routes. It shares Board and does not prove that a particular legal path follows the tie rule or that LIMIT occurred at the earliest opportunity. Trace compares the exact replay, including the fault schedule, but shares the implementation. The bit-mask oracle and hand-written cases cover failures common to both. Revisit if independent producers need a versioned interchange format.
+Ledger recomputes balances and reachable paths without Choice or Routes. It shares Board and rejects a cutoff that still funds another visit at camp. It cannot prove that the earlier path followed the tie rule. Trace compares the exact replay, including the fault schedule, but shares the implementation. The bit-mask oracle and hand-written cases cover failures common to both. Revisit if independent producers need a versioned interchange format.
 
 ## Decision 6 · Bound the informed comparison
 

@@ -14,4 +14,4 @@ This checks 4608 trips. It cannot prove optimal ordering, larger board behavior 
 - CasebookTest reads eight rows. SweepTest pins threshold changes. HindsightTest checks 729 line-board comparisons and a fork where greed loses.
 - LedgerTest introduces false credit, jumps and malformed endings. TraceTest changes every line separately and rejects truncation, appended data and the wrong fault list. WorkshopTest checks the two tables and a generated trip.
 
-The large board uses aggregate checks. Recomputing reachability after every event on that board would add work without an independent large-board oracle. No timing guarantee is assumed.
+For the known-coast study see [scheduling](Scheduling.md) and [experiments](Experiments.md). The large board uses aggregate checks. Recomputing reachability after every event on that board would add work without an independent large-board oracle. No timing guarantee is assumed.

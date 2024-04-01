@@ -1,0 +1,19 @@
+100  Run the public experiments against their saved examples
+
+Expected behavior
+Match the channel itinerary and check that policy, explore, limits and stress each return a report.
+
+Failure under test
+Checking Java methods alone can miss an incorrectly wired demo.
+
+Regression source
+tests/LabTest.java  check100()
+
+Test excerpt
+var r=Scenario.parse(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel.txt")));
+assert Scenario.execute("plan",r).equals(java.nio.file.Files.readAllLines(java.nio.file.Path.of("examples/channel-expected.txt")));
+for (String mode : List.of("policy","explore","limits","stress")) {
+    try (var in=java.nio.file.Files.newInputStream(java.nio.file.Path.of("examples/channel.txt"))) {
+        assert !Lab.run(new String[]{mode},in).isEmpty();
+    }
+}
